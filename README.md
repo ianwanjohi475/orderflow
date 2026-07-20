@@ -19,12 +19,24 @@ a human Exception Inbox for review.
 ```bash
 npm install          # install dependencies
 npm run db:push      # create the local SQLite database (prisma/dev.db)
+npm run db:seed      # seed demo data (incl. a demo login)
 npm run dev          # start the dev server on http://localhost:3000
 ```
 
 That's it — no external services required. The demo-booking form
 (`/contact`) and the connector-request form (`/integrations`) write to the
 local SQLite database.
+
+### Signing in to the app
+
+The app lives under `/app` (navy sidebar shell) and is protected by
+NextAuth. Use the seeded demo account, or create your own via `/signup`:
+
+- **Email:** `demo@orderflow.io`
+- **Password:** `demo1234`
+
+"Continue with Google" activates automatically when you add
+`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` to `.env`.
 
 ### Useful scripts
 
@@ -71,10 +83,12 @@ Extracted from `design-reference` into `tailwind.config.ts`:
 
 ## Build phases
 
-1. **Phase 1 — Marketing site** ✅ (current): all marketing routes, shared
+1. **Phase 1 — Marketing site** ✅: all marketing routes, shared
    header/footer, mobile nav, pricing estimator, demo-booking form (saves to
    DB), fully responsive
-2. Phase 2 — App shell + auth (NextAuth: email/password + Google)
+2. **Phase 2 — App shell + auth** ✅ (current): NextAuth
+   (email/password + Google), login/signup/forgot-password, protected
+   `/app` routes, navy sidebar + topbar shell, mobile drawer
 3. Phase 3 — Core app screens (dashboard, orders, order review, exceptions)
 4. Phase 4 — Supporting app screens (customers, catalog, pricing rules,
    integrations, analytics, settings)

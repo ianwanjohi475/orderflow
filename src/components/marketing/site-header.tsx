@@ -15,11 +15,24 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [authed, setAuthed] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // Swap "Sign in" for "Dashboard" when a session exists, without making
+  // the statically-rendered marketing pages dynamic.
+  useEffect(() => {
+    fetch("/api/auth/session")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s: { user?: unknown } | null) => setAuthed(Boolean(s?.user)))
+      .catch(() => setAuthed(false));
+  }, []);
+
+  const accountHref = authed ? "/app/dashboard" : "/login";
+  const accountLabel = authed ? "Dashboard" : "Sign in";
 
   return (
     <header className="sticky top-0 z-[100] border-b border-line-soft bg-white/95 backdrop-blur-md">
@@ -62,6 +75,12 @@ export function SiteHeader() {
             </svg>
           </Link>
           <Link
+            href={accountHref}
+            className="text-[15px] font-semibold text-ink transition-colors hover:text-brand"
+          >
+            {accountLabel}
+          </Link>
+          <Link
             href="/contact"
             className="inline-block rounded-full bg-brand px-[26px] py-3 font-display text-[15px] font-semibold text-white shadow-btn transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-btnHover"
           >
@@ -99,6 +118,13 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href={accountHref}
+            onClick={() => setMenuOpen(false)}
+            className="rounded-[10px] px-2 py-3 font-semibold text-brand hover:bg-mist"
+          >
+            {accountLabel}
+          </Link>
           <Link
             href="/contact"
             onClick={() => setMenuOpen(false)}

@@ -11,6 +11,20 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ---------- Auth ----------
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  company      String?
+  passwordHash String?
+  image        String?
+  role         String    @default("Reviewer")
+  onboardedAt  DateTime?
+  createdAt    DateTime  @default(now())
+}
+
 // ---------- Marketing site ----------
 
 model DemoRequest {
