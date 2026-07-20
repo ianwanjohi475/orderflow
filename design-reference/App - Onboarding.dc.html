@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input, select { font-family: 'DM Sans', sans-serif; }
+  @keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+</style>
+</helmet>
+<div data-screen-label="Onboarding" style="min-height: 100vh; position: relative; overflow: hidden; display: flex; flex-direction: column;">
+  <div style="position: absolute; left: -140px; top: -100px; width: 380px; height: 380px; background: rgba(27,77,177,0.07); border-radius: 55% 45% 50% 50% / 48% 55% 45% 52%;"></div>
+  <div style="position: absolute; right: -120px; bottom: -140px; width: 360px; height: 360px; background: rgba(22,160,133,0.09); border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;"></div>
+  <div style="position: absolute; right: 8%; top: 12%; width: 90px; height: 90px; background: rgba(245,115,30,0.12); border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;"></div>
+
+  <header style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 32px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span style="position: relative; width: 30px; height: 30px; display: inline-block;">
+        <span style="position: absolute; left: 0; top: 3px; width: 20px; height: 20px; background: #1B4DB1; border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%;"></span>
+        <span style="position: absolute; left: 9px; top: 0; width: 16px; height: 16px; background: #16A085; border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; opacity: 0.9;"></span>
+        <span style="position: absolute; left: 12px; top: 13px; width: 13px; height: 13px; background: #F5731E; border-radius: 50%;"></span>
+      </span>
+      <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #12284B;">OrderFlow</span>
+    </div>
+    <a href="App — Dashboard.dc.html" style="font-size: 13.5px; font-weight: 600; color: #7A8AA3;" style-hover="color: #1B4DB1;">Skip setup for now →</a>
+  </header>
+
+  <!-- Progress -->
+  <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+    <div style="position: relative; max-width: 640px; width: 100%; margin: 8px auto 0; padding: 0 24px; box-sizing: border-box;">
+      <div style="display: flex; align-items: center;">
+        <sc-for list="{{ progress }}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; flex: {{ p.flex }};">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <button onClick="{{ p.go }}" style="width: 34px; height: 34px; border-radius: 50%; border: 2px solid {{ p.border }}; background: {{ p.bg }}; color: {{ p.color }}; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;">{{ p.mark }}</button>
+              <span style="font-size: 11.5px; font-weight: {{ p.labelWeight }}; color: {{ p.labelColor }}; white-space: nowrap;">{{ p.label }}</span>
+            </div>
+            <sc-if value="{{ p.hasBar }}" hint-placeholder-val="{{ true }}">
+              <span style="flex: 1; height: 3px; border-radius: 999px; background: {{ p.barColor }}; margin: 0 10px 20px;"></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <main style="position: relative; flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 32px 24px 56px;">
+    <!-- STEP 1: inbox -->
+    <sc-if value="{{ isStep0 }}" hint-placeholder-val="{{ true }}">
+      <div style="background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(18,40,75,0.1); padding: 38px; width: 620px; max-width: 100%; box-sizing: border-box;">
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 0 0 8px;">Connect your order inbox</h1>
+        <p style="margin: 0 0 26px; font-size: 14.5px; color: #52627C; line-height: 1.6;">OrderFlow watches the mailbox where customer POs already arrive. Nothing changes for your customers.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 22px;">
+          <sc-for list="{{ inboxOptions }}" as="io" hint-placeholder-count="3">
+            <button onClick="{{ io.pick }}" style="border: 2px solid {{ io.border }}; background: {{ io.bg }}; border-radius: 14px; padding: 18px 14px; cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;" style-hover="border-color: #1B4DB1;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">{{ io.name }}</div>
+              <div style="font-size: 12px; color: #7A8AA3; margin-top: 4px;">{{ io.sub }}</div>
+            </button>
+          </sc-for>
+        </div>
+        <div style="background: #F7F9FC; border: 1px dashed #C6CFDD; border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 220px;">
+            <div style="font-size: 12.5px; color: #7A8AA3; margin-bottom: 4px;">Or forward orders to your unique address</div>
+            <code style="font-size: 14px; font-weight: 700; color: #1B4DB1;">orders@acme-supply.orderflow.app</code>
+          </div>
+          <button onClick="{{ copyAddr }}" style="border: 1.5px solid #1B4DB1; background: {{ copyBg }}; color: {{ copyColor }}; font-weight: 600; font-size: 13px; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s ease;">{{ copyLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 2: ERP -->
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(18,40,75,0.1); padding: 38px; width: 620px; max-width: 100%; box-sizing: border-box;">
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 0 0 8px;">Connect your ERP</h1>
+        <p style="margin: 0 0 26px; font-size: 14.5px; color: #52627C; line-height: 1.6;">Orders post as draft sales orders in the system you already run. Pick yours:</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 22px;">
+          <sc-for list="{{ erpTiles }}" as="et" hint-placeholder-count="6">
+            <button onClick="{{ et.pick }}" style="border: 2px solid {{ et.border }}; background: {{ et.bg }}; border-radius: 14px; padding: 16px 12px; cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;" style-hover="border-color: #1B4DB1;">
+              <span style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: {{ et.dot }}; margin-bottom: 8px;"></span>
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #12284B;">{{ et.name }}</div>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ erpPicked }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #F7F9FC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #12284B;">{{ erpName }} credentials</div>
+            <input placeholder="Server URL, e.g. https://sap.acme-supply.com" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 11px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+            <input placeholder="API user" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 11px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+            <input placeholder="API key / password" type="password" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 11px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <button onClick="{{ testConn }}" style="border: none; background: #16A085; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; padding: 10px 22px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;" style-hover="background: #0E7D68;">Test connection</button>
+              <sc-if value="{{ connTested }}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; color: #0E7D68; font-weight: 700; font-size: 13px; animation: popIn 0.35s ease;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  Connected — 4,218 products & 312 customers visible
+                </span>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- STEP 3: catalog -->
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(18,40,75,0.1); padding: 38px; width: 620px; max-width: 100%; box-sizing: border-box;">
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 0 0 8px;">Import catalog & customers</h1>
+        <p style="margin: 0 0 26px; font-size: 14.5px; color: #52627C; line-height: 1.6;">The AI matches order lines against your real products and customer accounts.</p>
+        <button onClick="{{ pickSync }}" style="width: 100%; box-sizing: border-box; border: 2px solid {{ syncBorder }}; background: {{ syncBg }}; border-radius: 14px; padding: 18px 20px; cursor: pointer; text-align: left; font-family: 'DM Sans', sans-serif; display: flex; gap: 14px; align-items: center; margin-bottom: 12px; transition: all 0.15s ease;">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: rgba(22,160,133,0.12); color: #16A085; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>
+          </span>
+          <div style="flex: 1;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; color: #12284B;">Auto-sync from your ERP <span style="background: rgba(22,160,133,0.12); color: #0E7D68; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-left: 6px;">Recommended</span></div>
+            <div style="font-size: 13px; color: #7A8AA3; margin-top: 3px;">Products, prices, stock, and customers stay in sync every 15 minutes.</div>
+          </div>
+        </button>
+        <button onClick="{{ pickCsv }}" style="width: 100%; box-sizing: border-box; border: 2px dashed {{ csvBorder }}; background: {{ csvBg }}; border-radius: 14px; padding: 22px 20px; cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A8AA3" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 9l5-5 5 5"></path><path d="M12 4v12"></path></svg>
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #12284B; margin-top: 6px;">Or drop a CSV here</div>
+          <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 3px;">We'll preview column mapping before anything imports</div>
+        </button>
+        <sc-if value="{{ showMapping }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 16px; border: 1px solid #E8ECF3; border-radius: 12px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; background: #F7F9FC; padding: 10px 16px; font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em;">
+              <span>CSV column</span><span>Maps to</span><span>Sample</span>
+            </div>
+            <sc-for list="{{ mappingRows }}" as="mr" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 10px 16px; border-top: 1px solid #F0F3F8; font-size: 13px; align-items: center;">
+                <span style="font-weight: 600; color: #12284B;">{{ mr.col }}</span>
+                <span style="color: #1B4DB1; font-weight: 600;">{{ mr.field }} ▾</span>
+                <span style="color: #7A8AA3;">{{ mr.sample }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- STEP 4: rules -->
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(18,40,75,0.1); padding: 38px; width: 620px; max-width: 100%; box-sizing: border-box;">
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 0 0 8px;">Set your auto-post rules</h1>
+        <p style="margin: 0 0 26px; font-size: 14.5px; color: #52627C; line-height: 1.6;">Decide how confident the AI must be before an order posts without a human look.</p>
+        <div style="background: #F7F9FC; border-radius: 14px; padding: 22px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+            <label for="thr" style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Auto-post orders above</label>
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 26px; color: #1B4DB1;">{{ threshold }}%</span>
+          </div>
+          <input id="thr" type="range" min="80" max="100" step="1" value="{{ threshold }}" onChange="{{ setThreshold }}" style="width: 100%; height: 32px; cursor: pointer; accent-color: #1B4DB1;">
+          <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 4px;">{{ thresholdNote }}</div>
+        </div>
+        <div style="border: 1px solid #E8ECF3; border-radius: 14px; padding: 18px 20px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #12284B; margin-bottom: 12px;">Who gets exception notifications?</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ notifyPeople }}" as="np" hint-placeholder-count="3">
+              <button onClick="{{ np.toggle }}" style="display: flex; align-items: center; gap: 12px; border: none; background: transparent; cursor: pointer; padding: 4px 0; text-align: left; font-family: 'DM Sans', sans-serif;">
+                <span style="width: 38px; height: 22px; border-radius: 999px; background: {{ np.trackBg }}; position: relative; transition: background 0.2s ease; flex-shrink: 0;">
+                  <span style="position: absolute; top: 2px; left: {{ np.knobLeft }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span>
+                </span>
+                <span style="font-size: 14px; color: #33415C;"><b style="color: #12284B;">{{ np.name }}</b> · {{ np.role }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- FINISH -->
+    <sc-if value="{{ isDoneStep }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(18,40,75,0.1); padding: 52px 38px; width: 560px; max-width: 100%; box-sizing: border-box; text-align: center; position: relative; overflow: hidden;">
+        <sc-for list="{{ confetti }}" as="cf" hint-placeholder-count="12">
+          <span style="position: absolute; left: {{ cf.x }}; top: {{ cf.y }}; width: {{ cf.s }}; height: {{ cf.s }}; background: {{ cf.c }}; border-radius: {{ cf.r }}; transform: rotate({{ cf.rot }}); animation: popIn 0.5s ease {{ cf.d }} both;"></span>
+        </sc-for>
+        <div style="position: relative; width: 96px; height: 96px; margin: 0 auto 22px; animation: popIn 0.5s ease;">
+          <span style="position: absolute; inset: 0; background: rgba(22,160,133,0.15); border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%;"></span>
+          <svg style="position: absolute; inset: 28px;" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        </div>
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px; color: #12284B; margin: 0 0 10px; position: relative;">You're live.</h1>
+        <p style="margin: 0 0 30px; font-size: 15px; color: #52627C; line-height: 1.6; position: relative;">Inbox connected · SAP linked · 4,218 products synced · auto-post at {{ threshold }}%. The next PO that arrives will process itself.</p>
+        <a href="App — Dashboard.dc.html" style="display: inline-block; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; padding: 15px 34px; border-radius: 999px; transition: all 0.2s ease; box-shadow: 0 8px 20px rgba(27,77,177,0.28); position: relative;" style-hover="background: #163F94; color: #ffffff; transform: translateY(-2px);">Process your first order</a>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- Nav buttons -->
+  <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+    <div style="position: relative; display: flex; justify-content: center; gap: 12px; padding: 0 24px 48px;">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #33415C; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; padding: 12px 28px; border-radius: 999px; cursor: pointer;" style-hover="border-color: #7A8AA3;">Back</button>
+      </sc-if>
+      <button onClick="{{ next }}" style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; padding: 13px 32px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 6px 16px rgba(27,77,177,0.25);" style-hover="background: #163F94; transform: translateY(-2px);">{{ nextLabel }}</button>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { step: 0, inbox: 0, erp: -1, connTested: false, copied: false, catalogMode: 0, threshold: 95, notify: [true, true, false] };
+  renderVals() {
+    const s = this.state.step;
+    const labels = ['Inbox', 'ERP', 'Catalog', 'Rules'];
+    const progress = labels.map((label, i) => {
+      const done = s > i, current = s === i;
+      return {
+        label, mark: done ? '\u2713' : String(i + 1),
+        go: () => { if (i < s) this.setState({ step: i }); },
+        border: done ? '#16A085' : (current ? '#1B4DB1' : '#D8DFEA'),
+        bg: done ? '#16A085' : (current ? '#1B4DB1' : '#ffffff'),
+        color: done || current ? '#ffffff' : '#A3B0C6',
+        labelColor: current ? '#12284B' : (done ? '#12284B' : '#A3B0C6'),
+        labelWeight: current ? 700 : 500,
+        hasBar: i < labels.length - 1,
+        barColor: done ? '#16A085' : '#E3E8F0',
+        flex: i < labels.length - 1 ? '1 1 0%' : '0 0 auto'
+      };
+    });
+    const erpNames = ['SAP Business One', 'Odoo', 'QuickBooks', 'Sage', 'Dynamics 365', 'Custom API'];
+    const dots = ['#1B4DB1', '#16A085', '#F5731E', '#16A085', '#1B4DB1', '#7A8AA3'];
+    const confettiColors = ['#1B4DB1', '#16A085', '#F5731E', '#F5A623'];
+    const confetti = Array.from({ length: 14 }, (_, i) => ({
+      x: (5 + (i * 6.7) % 90) + '%', y: (6 + (i * 13) % 42) + '%',
+      s: (6 + i % 3 * 3) + 'px', c: confettiColors[i % 4],
+      r: i % 2 ? '50%' : '2px', rot: (i * 37) + 'deg', d: (i * 0.05) + 's'
+    }));
+    return {
+      notDone: s < 4, isStep0: s === 0, isStep1: s === 1, isStep2: s === 2, isStep3: s === 3, isDoneStep: s === 4,
+      progress, confetti,
+      canBack: s > 0,
+      back: () => this.setState({ step: Math.max(0, s - 1) }),
+      next: () => this.setState({ step: s + 1 }),
+      nextLabel: s === 3 ? 'Finish setup' : 'Continue',
+      inboxOptions: ['Gmail / Google Workspace', 'Outlook / Microsoft 365', 'IMAP (any provider)'].map((name, i) => ({
+        name: name.split(' / ')[0], sub: name.includes('/') ? name.split(' / ')[1] : name,
+        pick: () => this.setState({ inbox: i }),
+        border: this.state.inbox === i ? '#1B4DB1' : '#E3E8F0',
+        bg: this.state.inbox === i ? 'rgba(27,77,177,0.05)' : '#ffffff'
+      })),
+      copyAddr: () => { navigator.clipboard && navigator.clipboard.writeText('orders@acme-supply.orderflow.app'); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); },
+      copyLabel: this.state.copied ? 'Copied \u2713' : 'Copy',
+      copyBg: this.state.copied ? '#1B4DB1' : '#ffffff',
+      copyColor: this.state.copied ? '#ffffff' : '#1B4DB1',
+      erpTiles: erpNames.map((name, i) => ({
+        name, dot: dots[i],
+        pick: () => this.setState({ erp: i, connTested: false }),
+        border: this.state.erp === i ? '#1B4DB1' : '#E3E8F0',
+        bg: this.state.erp === i ? 'rgba(27,77,177,0.05)' : '#ffffff'
+      })),
+      erpPicked: this.state.erp >= 0,
+      erpName: this.state.erp >= 0 ? erpNames[this.state.erp] : '',
+      testConn: () => this.setState({ connTested: true }),
+      connTested: this.state.connTested,
+      pickSync: () => this.setState({ catalogMode: 0 }),
+      pickCsv: () => this.setState({ catalogMode: 1 }),
+      syncBorder: this.state.catalogMode === 0 ? '#16A085' : '#E3E8F0',
+      syncBg: this.state.catalogMode === 0 ? 'rgba(22,160,133,0.04)' : '#ffffff',
+      csvBorder: this.state.catalogMode === 1 ? '#1B4DB1' : '#C6CFDD',
+      csvBg: this.state.catalogMode === 1 ? 'rgba(27,77,177,0.04)' : '#ffffff',
+      showMapping: this.state.catalogMode === 1,
+      mappingRows: [
+        { col: 'item_no', field: 'SKU', sample: 'VLV-2200' },
+        { col: 'description', field: 'Product name', sample: 'Ball valve 2" brass' },
+        { col: 'uom', field: 'Unit', sample: 'PC' },
+        { col: 'list_price', field: 'Price', sample: '18.90' }
+      ],
+      threshold: this.state.threshold,
+      setThreshold: (e) => this.setState({ threshold: Number(e.target.value) }),
+      thresholdNote: this.state.threshold >= 97
+        ? 'Strict \u2014 roughly 1 in 5 orders will ask for a quick human look.'
+        : (this.state.threshold >= 92 ? 'Balanced \u2014 about 95% of orders post untouched. Most teams start here.' : 'Relaxed \u2014 nearly everything posts automatically; review the audit log weekly.'),
+      notifyPeople: [
+        { name: 'Marta K.', role: 'Reviewer (you)' },
+        { name: 'Jonas T.', role: 'Order desk' },
+        { name: 'ops@acme-supply.com', role: 'Shared mailbox' }
+      ].map((p, i) => ({
+        ...p,
+        toggle: () => { const n = [...this.state.notify]; n[i] = !n[i]; this.setState({ notify: n }); },
+        trackBg: this.state.notify[i] ? '#16A085' : '#D8DFEA',
+        knobLeft: this.state.notify[i] ? '18px' : '2px'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

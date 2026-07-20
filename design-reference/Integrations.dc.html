@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input, select, textarea { font-family: 'DM Sans', sans-serif; }
+</style>
+</helmet>
+<dc-import name="SiteHeader" active="Integrations" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="Integrations hero" style="background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%); padding: clamp(56px, 7vw, 90px) 24px 40px; text-align: center; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: -100px; bottom: -120px; width: 300px; height: 300px; background: rgba(27,77,177,0.06); border-radius: 55% 45% 50% 50% / 48% 55% 45% 52%;"></div>
+  <div style="position: absolute; right: -80px; top: -60px; width: 240px; height: 240px; background: rgba(22,160,133,0.09); border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;"></div>
+  <div style="max-width: 720px; margin: 0 auto; position: relative;">
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 52px); color: #12284B; margin: 0 0 16px; letter-spacing: -0.02em; line-height: 1.15;">Works with the ERP you already run.</h1>
+    <p style="font-size: 18px; color: #52627C; margin: 0; line-height: 1.6;">OrderFlow never asks you to migrate. Orders post as native draft sales orders through each system's own API.</p>
+  </div>
+</section>
+
+<section data-screen-label="Integration cards" style="padding: 24px 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+    <sc-for list="{{ integrations }}" as="ig" hint-placeholder-count="8">
+      <div style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.06); padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; transition: all 0.25s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 18px 40px rgba(18,40,75,0.12); border-color: #D5DEED;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 48px; height: 48px; border-radius: 12px; background: {{ ig.logoBg }}; color: {{ ig.logoColor }}; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em;">{{ ig.logo }}</span>
+          <div style="flex: 1;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B;">{{ ig.name }}</div>
+          </div>
+          <span style="background: {{ ig.chipBg }}; color: {{ ig.chipColor }}; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; padding: 4px 11px; border-radius: 999px;">{{ ig.status }}</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #52627C;">{{ ig.desc }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section data-screen-label="Request ERP" style="padding: 0 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 920px; margin: 0 auto; background: #F7F9FC; border-radius: 20px; position: relative; overflow: hidden; padding: clamp(32px, 4vw, 52px);">
+    <div style="position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; background: rgba(245,115,30,0.1); border-radius: 52% 48% 55% 45% / 48% 52% 48% 52%;"></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; position: relative;">
+      <div style="flex: 1 1 300px; min-width: 260px;">
+        <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: #12284B; margin: 0 0 12px; line-height: 1.2;">Don't see your ERP?</h2>
+        <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: #52627C;">Tell us what you run. Most new connectors ship within 6–8 weeks, and Enterprise plans include a dedicated build for anything with an API — or even CSV drop folders.</p>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #33415C;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          14 connectors requested → built in the last year
+        </div>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 280px; background: #ffffff; border-radius: 16px; box-shadow: 0 12px 32px rgba(18,40,75,0.08); padding: 26px; display: flex; flex-direction: column; gap: 12px;">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <input placeholder="Your name" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 12px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+          <input placeholder="Work email" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 12px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+          <input placeholder="ERP name & version" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 12px 14px; font-size: 14px; outline: none;" style-focus="border-color: #1B4DB1;">
+          <textarea placeholder="Anything we should know (order volume, hosting, API access)…" rows="3" style="border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 12px 14px; font-size: 14px; outline: none; resize: vertical;" style-focus="border-color: #1B4DB1;"></textarea>
+          <button onClick="{{ send }}" style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; padding: 13px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 6px 16px rgba(27,77,177,0.25);" style-hover="background: #163F94; transform: translateY(-2px);">Request this connector</button>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 28px 10px;">
+            <div style="position: relative; width: 72px; height: 72px; margin: 0 auto 16px;">
+              <span style="position: absolute; inset: 0; background: rgba(22,160,133,0.15); border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%;"></span>
+              <svg style="position: absolute; inset: 22px;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #12284B; margin-bottom: 6px;">Request received</div>
+            <div style="font-size: 14px; color: #52627C; line-height: 1.55;">Our integrations team replies within one business day with a timeline.</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dc-import name="CtaBanner" title="Your ERP stays. The retyping goes." body="Connect in an afternoon — read-only until you approve the first order." hint-size="100%,420px"></dc-import>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sent: false };
+  renderVals() {
+    const status = {
+      live: { status: 'Live', chipBg: 'rgba(22,160,133,0.12)', chipColor: '#0E7D68' },
+      beta: { status: 'Beta', chipBg: 'rgba(245,166,35,0.15)', chipColor: '#B07607' },
+      soon: { status: 'Coming soon', chipBg: 'rgba(122,138,163,0.14)', chipColor: '#52627C' }
+    };
+    return {
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true }),
+      integrations: [
+        { logo: 'SAP', logoBg: 'rgba(27,77,177,0.1)', logoColor: '#1B4DB1', name: 'SAP Business One', desc: 'Draft sales orders via Service Layer, with price list, UoM, and warehouse mapping.', ...status.live },
+        { logo: 'Od', logoBg: 'rgba(22,160,133,0.12)', logoColor: '#0E7D68', name: 'Odoo', desc: 'Native module for v15–v18, on-premise or Odoo.sh. Posts quotations or confirmed orders.', ...status.live },
+        { logo: 'QB', logoBg: 'rgba(22,160,133,0.12)', logoColor: '#0E7D68', name: 'QuickBooks Online', desc: 'Sales orders or estimates through the official API, with customer and item sync.', ...status.live },
+        { logo: 'QB', logoBg: 'rgba(122,138,163,0.14)', logoColor: '#52627C', name: 'QuickBooks Desktop', desc: 'Via Web Connector for Enterprise and Premier, including multi-company files.', ...status.beta },
+        { logo: 'Sg', logoBg: 'rgba(22,160,133,0.12)', logoColor: '#0E7D68', name: 'Sage 100 / X3', desc: 'Draft order push with customer alias matching and per-site stock validation.', ...status.live },
+        { logo: 'D365', logoBg: 'rgba(27,77,177,0.1)', logoColor: '#1B4DB1', name: 'Microsoft Dynamics 365', desc: 'Business Central and F&O, using native OData APIs and Azure AD auth.', ...status.live },
+        { logo: 'Zh', logoBg: 'rgba(245,115,30,0.12)', logoColor: '#C4560A', name: 'Zoho Inventory', desc: 'Sales order push with composite item support and multi-warehouse routing.', ...status.soon },
+        { logo: 'API', logoBg: 'rgba(18,40,75,0.08)', logoColor: '#12284B', name: 'Custom API / CSV', desc: 'REST webhooks with signed payloads, or validated CSV drops to SFTP for legacy systems.', ...status.live }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input, select { font-family: 'DM Sans', sans-serif; }
+</style>
+</helmet>
+
+<div data-screen-label="Order Review" style="display: flex; min-height: 100vh;">
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width: 216px; flex-shrink: 0; background: #12284B; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; box-sizing: border-box;">
+    <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 20px 20px 24px;">
+      <span style="position: relative; width: 28px; height: 28px; display: inline-block;">
+        <span style="position: absolute; left: 0; top: 3px; width: 18px; height: 18px; background: #4A7BE0; border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%;"></span>
+        <span style="position: absolute; left: 8px; top: 0; width: 15px; height: 15px; background: #16A085; border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; opacity: 0.95;"></span>
+        <span style="position: absolute; left: 11px; top: 12px; width: 12px; height: 12px; background: #F5731E; border-radius: 50%;"></span>
+      </span>
+      <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #ffffff;">OrderFlow</span>
+    </a>
+    <nav style="display: flex; flex-direction: column; gap: 2px; padding: 0 12px; flex: 1;">
+      <sc-for list="{{ navItems }}" as="nv" hint-placeholder-count="8">
+        <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: {{ nv.color }}; background: {{ nv.bg }}; font-weight: {{ nv.weight }}; font-size: 14px;" style-hover="background: rgba(255,255,255,0.08); color: #ffffff;">
+          {{ nv.icon }}
+          {{ nv.label }}
+        </a>
+      </sc-for>
+    </nav>
+    <div style="padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px;">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #16A085; color: #ffffff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">MK</span>
+      <div style="line-height: 1.3;">
+        <div style="color: #ffffff; font-weight: 600; font-size: 13px;">Marta K.</div>
+        <div style="color: #8FA3C4; font-size: 11.5px;">Reviewer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <!-- Top bar -->
+    <header style="background: #ffffff; border-bottom: 1px solid #E8ECF3; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50;">
+      <div style="display: flex; align-items: center; gap: 8px; background: #F7F9FC; border: 1px solid #E8ECF3; border-radius: 999px; padding: 8px 16px; width: 280px; color: #7A8AA3;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+        <span style="font-size: 13.5px;">Search orders, customers, SKUs…</span>
+      </div>
+      <span style="flex: 1;"></span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(22,160,133,0.1); color: #0E7D68; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 999px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #16A085;"></span>Live</span>
+      <button aria-label="Notifications" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; cursor: pointer; color: #52627C; display: flex; align-items: center; justify-content: center; position: relative;" style-hover="background: #F0F4FB;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+        <span style="position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #F5731E; border: 2px solid #ffffff;"></span>
+      </button>
+      <button aria-label="Help" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; cursor: pointer; color: #52627C; display: flex; align-items: center; justify-content: center;" style-hover="background: #F0F4FB;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.2 9a2.8 2.8 0 0 1 5.5.9c0 1.8-2.7 2.3-2.7 3.6"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+      </button>
+    </header>
+
+    <!-- Breadcrumb + status timeline -->
+    <div style="background: #ffffff; border-bottom: 1px solid #E8ECF3; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;">
+      <div>
+        <div style="font-size: 12.5px; color: #7A8AA3; margin-bottom: 4px;"><a href="#" style="color: #7A8AA3;" style-hover="color: #1B4DB1;">Orders</a> / PO-8842</div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #12284B; margin: 0;">Order PO-8842 — Bergmann Industrial GmbH</h1>
+          <span style="background: #FFF4E8; color: #C4560A; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px;">In review</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; flex: 1; min-width: 340px; max-width: 620px;">
+        <sc-for list="{{ timeline }}" as="ts" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; flex: {{ ts.flex }};">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+              <span style="width: 22px; height: 22px; border-radius: 50%; background: {{ ts.dotBg }}; border: 2px solid {{ ts.dotBorder }}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">{{ ts.mark }}</span>
+              <span style="font-size: 11px; font-weight: {{ ts.labelWeight }}; color: {{ ts.labelColor }}; white-space: nowrap;">{{ ts.label }}</span>
+            </div>
+            <sc-if value="{{ ts.hasBar }}" hint-placeholder-val="{{ true }}">
+              <span style="flex: 1; height: 2px; background: {{ ts.barColor }}; margin: 0 6px 16px;"></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Split view -->
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; padding: 20px 24px 96px; align-items: start;">
+
+      <!-- LEFT: original document -->
+      <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); border: 1px solid #E8ECF3; overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #E8ECF3;">
+          <span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(225,75,75,0.1); color: #E14B4B; display: flex; align-items: center; justify-content: center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+          </span>
+          <div style="flex: 1;">
+            <div style="font-weight: 700; color: #12284B; font-size: 13.5px;">bestellung_8842.pdf</div>
+            <div style="font-size: 12px; color: #7A8AA3;">Received by email · today 09:14 · from orders@bergmann-gmbh.de</div>
+          </div>
+          <span style="font-size: 12px; color: #7A8AA3;">Page 1 / 1</span>
+        </div>
+        <div style="padding: 22px; background: #EEF1F6;">
+          <!-- Rendered PDF page -->
+          <div style="background: #ffffff; border-radius: 6px; box-shadow: 0 4px 14px rgba(18,40,75,0.1); padding: 28px 26px; font-size: 12.5px; color: #444; max-width: 560px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+              <div>
+                <div style="font-weight: 700; font-size: 15px; color: #222; font-family: Georgia, serif;">BERGMANN Industrial GmbH</div>
+                <div style="color: #888; font-size: 11px;">Hafenstraße 12 · 47119 Duisburg</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-weight: 700; color: #222;">BESTELLUNG / PURCHASE ORDER</div>
+                <div style="color: #888; font-size: 11px;">Nr. 8842 · 19.07.2026</div>
+              </div>
+            </div>
+            <div style="border: 1px solid {{ regionBorder0 }}; background: {{ regionBg0 }}; border-radius: 4px; padding: 6px 8px; margin-bottom: 14px; transition: all 0.2s ease; font-size: 11.5px; color: #666;">
+              Lieferadresse: Werk 2, Tor 4, Hafenstraße 12, Duisburg — Liefertermin: <b>24.07.2026</b>
+            </div>
+            <div style="display: grid; grid-template-columns: 30px 1fr 52px 62px; gap: 6px; font-size: 11px; color: #999; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px;">
+              <span>Pos</span><span>Artikel</span><span>Menge</span><span style="text-align: right;">Preis</span>
+            </div>
+            <sc-for list="{{ docLines }}" as="dl" hint-placeholder-count="4">
+              <div onClick="{{ dl.select }}" style="display: grid; grid-template-columns: 30px 1fr 52px 62px; gap: 6px; padding: 7px 8px; margin: 0 -8px; border-radius: 4px; border: 1px solid {{ dl.border }}; background: {{ dl.bg }}; cursor: pointer; transition: all 0.2s ease; margin-bottom: 4px;">
+                <span style="color: #999;">{{ dl.pos }}</span>
+                <span style="color: #333;">{{ dl.text }}</span>
+                <span>{{ dl.qty }}</span>
+                <span style="text-align: right;">{{ dl.price }}</span>
+              </div>
+            </sc-for>
+            <div style="margin-top: 16px; font-size: 11.5px; color: #666;">Bitte Auftragsbestätigung an einkauf@bergmann-gmbh.de senden.<br>Mit freundlichen Grüßen,<br><span style="font-family: 'Segoe Script', cursive; font-size: 14px; color: #334;">H. Bergmann</span></div>
+          </div>
+          <div style="text-align: center; margin-top: 12px; font-size: 12px; color: #7A8AA3;">Click a line on the right to highlight its source region</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: extracted order -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- Customer match card -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); border: 1px solid #E8ECF3; padding: 18px; display: flex; align-items: center; gap: 14px;">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: rgba(27,77,177,0.1); color: #1B4DB1; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;">BI</span>
+          <div style="flex: 1;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; color: #12284B;">Bergmann Industrial GmbH</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px; background: rgba(22,160,133,0.1); color: #0E7D68; font-weight: 700; font-size: 11.5px; padding: 3px 10px; border-radius: 999px;">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                Matched · 99%
+              </span>
+            </div>
+            <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 3px;">SAP customer 100482 · Price list B · Net 30 · Credit OK</div>
+          </div>
+          <button style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #1B4DB1; font-weight: 600; font-size: 13px; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;" style-hover="border-color: #1B4DB1; background: #F0F4FB;">Change</button>
+        </div>
+
+        <!-- Line items -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); border: 1px solid #E8ECF3; overflow: hidden;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #E8ECF3;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Extracted line items</span>
+            <span style="font-size: 12.5px; color: #7A8AA3;">4 lines · 3 matched · 1 needs review</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 14px 92px 1fr 46px 70px 74px; gap: 10px; padding: 10px 18px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #7A8AA3; border-bottom: 1px solid #F0F3F8;">
+            <span></span><span>SKU</span><span>Matched product</span><span>Qty</span><span style="text-align: right;">Unit €</span><span style="text-align: right;">Total €</span>
+          </div>
+          <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="4">
+            <div onClick="{{ ln.select }}" style="display: grid; grid-template-columns: 14px 92px 1fr 46px 70px 74px; gap: 10px; padding: 13px 18px; align-items: center; cursor: pointer; background: {{ ln.rowBg }}; border-left: 3px solid {{ ln.rowBorder }}; border-bottom: 1px solid #F0F3F8; transition: all 0.15s ease;" style-hover="background: #F7F9FC;">
+              <span title="{{ ln.confTitle }}" style="width: 10px; height: 10px; border-radius: 50%; background: {{ ln.confColor }};"></span>
+              <span style="font-weight: 700; font-size: 13px; color: #12284B;">{{ ln.sku }}</span>
+              <div style="min-width: 0;">
+                <div style="font-size: 13.5px; color: #33415C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ ln.name }}</div>
+                <sc-if value="{{ ln.hasNote }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size: 11.5px; color: {{ ln.noteColor }}; font-weight: 600; margin-top: 2px;">{{ ln.note }}</div>
+                </sc-if>
+              </div>
+              <span style="font-size: 13.5px;">{{ ln.qty }}</span>
+              <span style="text-align: right; font-size: 13.5px;">{{ ln.unit }}</span>
+              <span style="text-align: right; font-weight: 700; font-size: 13.5px; color: #12284B;">{{ ln.total }}</span>
+            </div>
+          </sc-for>
+          <!-- Suggested alternatives for low-confidence line -->
+          <sc-if value="{{ showSuggestions }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 14px 18px; background: #FFFBF5; border-bottom: 1px solid #F0E4D2;">
+              <div style="font-size: 12.5px; font-weight: 700; color: #C4560A; margin-bottom: 8px;">Suggested matches for "Prd 441-B Kupplung"</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button onClick="{{ pickSuggestion1 }}" style="border: 1.5px solid #F5731E; background: #ffffff; color: #C4560A; font-weight: 600; font-size: 12.5px; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;" style-hover="background: #F5731E; color: #ffffff;">PRD-441B — Coupling 1½" steel (87%)</button>
+                <button onClick="{{ pickSuggestion2 }}" style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; font-weight: 600; font-size: 12.5px; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color: #F5731E; color: #C4560A;">PRD-441 — Coupling 1½" brass (61%)</button>
+                <button onClick="{{ pickSuggestion3 }}" style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; font-weight: 600; font-size: 12.5px; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;" style-hover="border-color: #F5731E; color: #C4560A;">PRD-451B — Coupling 2" steel (44%)</button>
+              </div>
+            </div>
+          </sc-if>
+          <!-- Totals -->
+          <div style="display: flex; justify-content: flex-end; gap: 40px; padding: 14px 18px; background: #FAFBFD;">
+            <div style="font-size: 13px; color: #7A8AA3;">Subtotal <b style="color: #12284B; margin-left: 8px;">€ 2,167.60</b></div>
+            <div style="font-size: 13px; color: #7A8AA3;">VAT 19% <b style="color: #12284B; margin-left: 8px;">€ 411.84</b></div>
+            <div style="font-size: 13px; color: #7A8AA3;">Total <b style="color: #1B4DB1; font-size: 15px; margin-left: 8px;">€ 2,579.44</b></div>
+          </div>
+        </div>
+
+        <!-- Validation checklist -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); border: 1px solid #E8ECF3; padding: 18px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B; margin-bottom: 12px;">Validation against SAP</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ checks }}" as="ck" hint-placeholder-count="4">
+              <div style="display: flex; align-items: flex-start; gap: 10px;">
+                <span style="width: 20px; height: 20px; border-radius: 50%; background: {{ ck.bg }}; color: {{ ck.color }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">{{ ck.mark }}</span>
+                <span style="font-size: 13.5px; color: #33415C; line-height: 1.5;">{{ ck.text }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer action bar -->
+    <div style="position: fixed; bottom: 0; left: 216px; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-top: 1px solid #E8ECF3; padding: 14px 24px; display: flex; align-items: center; gap: 12px; z-index: 60;">
+      <span style="font-size: 13px; color: #7A8AA3;">1 exception open — resolve or approve with flag</span>
+      <span style="flex: 1;"></span>
+      <button onClick="{{ openReject }}" style="border: 1.5px solid #E14B4B; background: #ffffff; color: #E14B4B; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 11px 24px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;" style-hover="background: #E14B4B; color: #ffffff;">Reject</button>
+      <button style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #33415C; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 11px 24px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">Save draft</button>
+      <button onClick="{{ approve }}" style="border: none; background: {{ approveBg }}; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 12px 28px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 6px 16px rgba(27,77,177,0.25);" style-hover="transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,77,177,0.32);">{{ approveLabel }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject modal -->
+<sc-if value="{{ rejectOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeReject }}" style="position: fixed; inset: 0; background: rgba(18,40,75,0.45); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 24px;">
+    <div onClick="{{ stopProp }}" style="background: #ffffff; border-radius: 16px; box-shadow: 0 30px 70px rgba(18,40,75,0.3); padding: 28px; width: 420px; max-width: 100%;">
+      <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #12284B; margin: 0 0 6px;">Reject order PO-8842</h2>
+      <p style="margin: 0 0 18px; font-size: 13.5px; color: #7A8AA3; line-height: 1.5;">The order will not post to SAP. The sender can be notified with your reason.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;">
+        <sc-for list="{{ rejectReasons }}" as="rr" hint-placeholder-count="4">
+          <button onClick="{{ rr.pick }}" style="display: flex; align-items: center; gap: 10px; border: 1.5px solid {{ rr.border }}; background: {{ rr.bg }}; border-radius: 12px; padding: 11px 14px; cursor: pointer; text-align: left; font-size: 13.5px; color: #33415C; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;">
+            <span style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid {{ rr.dotBorder }}; background: {{ rr.dotBg }}; flex-shrink: 0; box-sizing: border-box;"></span>
+            {{ rr.label }}
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button onClick="{{ closeReject }}" style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #33415C; font-weight: 600; font-size: 13.5px; padding: 10px 20px; border-radius: 999px; cursor: pointer;" style-hover="border-color: #7A8AA3;">Cancel</button>
+        <button onClick="{{ confirmReject }}" style="border: none; background: #E14B4B; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; padding: 10px 22px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;" style-hover="background: #C43A3A;">Reject order</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- Approved toast -->
+<sc-if value="{{ approvedToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; bottom: 90px; right: 24px; z-index: 400; background: #12284B; color: #ffffff; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 16px 40px rgba(18,40,75,0.35);">
+    <span style="width: 30px; height: 30px; border-radius: 50%; background: #16A085; display: flex; align-items: center; justify-content: center;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+    </span>
+    <div>
+      <div style="font-weight: 700; font-size: 14px;">Posted to SAP</div>
+      <div style="font-size: 12.5px; color: #B8C6DE;">Sales order 4500128843 created · confirmation emailed</div>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { selected: -1, rejectOpen: false, rejectReason: 0, approvedToast: false, pickedSuggestion: false };
+  icon(paths) {
+    return React.createElement('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      paths.map((d, i) => React.createElement('path', { key: i, d })));
+  }
+  renderVals() {
+    const sel = this.state.selected;
+    const navDefs = [
+      { label: 'Dashboard', d: ['M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z'] },
+      { label: 'Orders', d: ['M4 4h16v16H4z', 'M4 9h16', 'M9 9v11'] },
+      { label: 'Exceptions', d: ['M12 9v4', 'M12 16.5v.5', 'M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z'] },
+      { label: 'Customers', d: ['M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M23 21v-2a4 4 0 0 0-3-3.9', 'M16 3.1a4 4 0 0 1 0 7.8'] },
+      { label: 'Catalog', d: ['M21 8 12 3 3 8l9 5 9-5z', 'M3 8v8l9 5 9-5V8', 'M12 13v8'] },
+      { label: 'Integrations', d: ['M9 3v6a3 3 0 0 1-6 0V3', 'M6 12v9', 'M18 3v4', 'M15 10h6l-3 5h3l-4 6v-7h-3z'] },
+      { label: 'Analytics', d: ['M3 20 9 8l4 8 3-5 5 9z'] },
+      { label: 'Settings', d: ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'] }
+    ];
+    const navItems = navDefs.map((n, i) => ({
+      label: n.label, icon: this.icon(n.d),
+      color: i === 1 ? '#ffffff' : '#8FA3C4',
+      bg: i === 1 ? 'rgba(255,255,255,0.12)' : 'transparent',
+      weight: i === 1 ? 700 : 500
+    }));
+    const tlDefs = [
+      { label: 'Received', state: 'done' }, { label: 'Extracted', state: 'done' },
+      { label: 'Validated', state: 'done' }, { label: 'Awaiting review', state: 'current' },
+      { label: 'Posted', state: 'todo' }
+    ];
+    const timeline = tlDefs.map((t, i) => ({
+      label: t.label,
+      mark: t.state === 'done' ? '\u2713' : (t.state === 'current' ? '\u2022' : ''),
+      dotBg: t.state === 'done' ? '#16A085' : (t.state === 'current' ? '#F5731E' : '#ffffff'),
+      dotBorder: t.state === 'done' ? '#16A085' : (t.state === 'current' ? '#F5731E' : '#D8DFEA'),
+      labelColor: t.state === 'todo' ? '#A3B0C6' : '#12284B',
+      labelWeight: t.state === 'current' ? 700 : 500,
+      hasBar: i < tlDefs.length - 1,
+      barColor: t.state === 'done' ? '#16A085' : '#E3E8F0',
+      flex: i < tlDefs.length - 1 ? '1 1 0%' : '0 0 auto'
+    }));
+    const picked = this.state.pickedSuggestion;
+    const lineDefs = [
+      { sku: 'VLV-2200', name: 'Ball valve 2" brass, full bore', qty: 40, unit: '18.90', total: '756.00', conf: 'green' },
+      { sku: 'GSK-118', name: 'Gasket set NBR 1/8" (200 pc)', qty: 200, unit: '0.84', total: '168.00', conf: 'green' },
+      picked
+        ? { sku: 'PRD-441B', name: 'Coupling 1\u00bd" steel, galvanized', qty: 60, unit: '11.20', total: '672.00', conf: 'green', note: 'Matched from alias \u2014 alias saved for next time', noteColor: '#0E7D68' }
+        : { sku: 'PRD-441B?', name: '"Prd 441-B Kupplung" \u2014 low confidence match', qty: 60, unit: '11.20', total: '672.00', conf: 'amber', note: 'Confidence 87% \u2014 confirm suggested match below', noteColor: '#C4560A' },
+      { sku: 'HOS-509', name: 'Hydraulic hose DN12, 5 m assembly', qty: 12, unit: '47.80', total: '573.60', conf: 'red', note: 'Out of stock \u2014 82 expected 28.07. Flag for backorder?', noteColor: '#E14B4B' }
+    ];
+    const confColors = { green: '#16A085', amber: '#F5A623', red: '#E14B4B' };
+    const confTitles = { green: 'High confidence', amber: 'Low confidence', red: 'Validation failed' };
+    const lines = lineDefs.map((l, i) => ({
+      ...l,
+      confColor: confColors[l.conf], confTitle: confTitles[l.conf],
+      hasNote: !!l.note,
+      rowBg: sel === i ? 'rgba(27,77,177,0.05)' : 'transparent',
+      rowBorder: sel === i ? '#1B4DB1' : 'transparent',
+      select: () => this.setState({ selected: sel === i ? -1 : i })
+    }));
+    const docTexts = [
+      { pos: '1', text: 'Kugelhahn 2 Zoll Messing, voller Durchgang', qty: '40 St', price: '18,90' },
+      { pos: '2', text: 'Dichtungssatz NBR 1/8" (Packung)', qty: '200 St', price: '0,84' },
+      { pos: '3', text: 'Prd 441-B Kupplung verzinkt', qty: '60 St', price: '11,20' },
+      { pos: '4', text: 'Hydraulikschlauch DN12, 5m konfektioniert', qty: '12 St', price: '47,80' }
+    ];
+    const docLines = docTexts.map((d, i) => ({
+      ...d,
+      border: sel === i ? '#F5731E' : 'transparent',
+      bg: sel === i ? 'rgba(245,115,30,0.12)' : 'transparent',
+      select: () => this.setState({ selected: sel === i ? -1 : i })
+    }));
+    const checks = [
+      { mark: '\u2713', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'Customer matched to SAP account 100482 (email domain rule)' },
+      { mark: '\u2713', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'All prices match price list B \u2014 no manual overrides needed' },
+      picked
+        ? { mark: '\u2713', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'SKU PRD-441B confirmed \u2014 alias "Prd 441-B Kupplung" saved' }
+        : { mark: '!', bg: 'rgba(245,166,35,0.15)', color: '#B07607', text: 'SKU "PRD-441B" matched at 87% confidence \u2014 confirm suggestion' },
+      { mark: '\u2715', bg: 'rgba(225,75,75,0.1)', color: '#E14B4B', text: 'HOS-509 out of stock (12 needed, 0 on hand) \u2014 will post as backorder line' }
+    ];
+    const reasons = ['Duplicate of an existing order', 'Customer cancelled / sent by mistake', 'Unreadable or incomplete document', 'Other (add note in ERP)'];
+    const rejectReasons = reasons.map((r, i) => {
+      const on = this.state.rejectReason === i;
+      return {
+        label: r, pick: () => this.setState({ rejectReason: i }),
+        border: on ? '#1B4DB1' : '#E3E8F0', bg: on ? 'rgba(27,77,177,0.05)' : '#ffffff',
+        dotBorder: on ? '#1B4DB1' : '#C6CFDD', dotBg: on ? '#1B4DB1' : '#ffffff'
+      };
+    });
+    const pick = () => this.setState({ pickedSuggestion: true, selected: -1 });
+    return {
+      navItems, timeline, lines, docLines, checks, rejectReasons,
+      regionBorder0: 'transparent', regionBg0: 'transparent',
+      showSuggestions: !picked,
+      pickSuggestion1: pick, pickSuggestion2: pick, pickSuggestion3: pick,
+      rejectOpen: this.state.rejectOpen,
+      openReject: () => this.setState({ rejectOpen: true }),
+      closeReject: () => this.setState({ rejectOpen: false }),
+      confirmReject: () => this.setState({ rejectOpen: false }),
+      stopProp: (e) => e.stopPropagation(),
+      approvedToast: this.state.approvedToast,
+      approveBg: this.state.approvedToast ? '#16A085' : '#1B4DB1',
+      approveLabel: this.state.approvedToast ? 'Posted \u2713' : 'Approve & post to ERP',
+      approve: () => {
+        this.setState({ approvedToast: true });
+        clearTimeout(this._toastT);
+        this._toastT = setTimeout(() => this.setState({ approvedToast: false }), 3500);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<dc-import name="SiteHeader" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="About hero" style="background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%); padding: clamp(56px, 7vw, 90px) 24px clamp(48px, 6vw, 72px); position: relative; overflow: hidden;">
+  <div style="position: absolute; right: -110px; top: -60px; width: 300px; height: 300px; background: rgba(22,160,133,0.09); border-radius: 55% 45% 50% 50% / 48% 55% 45% 52%;"></div>
+  <div style="max-width: 820px; margin: 0 auto; position: relative;">
+    <div style="display: inline-flex; background: rgba(245,115,30,0.1); color: #C4560A; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 20px;">Our mission</div>
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 52px); color: #12284B; margin: 0 0 18px; letter-spacing: -0.02em; line-height: 1.15; text-wrap: pretty;">We kill manual order entry.</h1>
+    <p style="font-size: 18px; color: #52627C; margin: 0; line-height: 1.65; max-width: 640px;">Somewhere right now, a skilled person is retyping a PDF into SAP, line by line. Multiply that by every distributor on earth and it's millions of hours a week spent copying data that already exists. We started OrderFlow to end exactly that — nothing more, nothing less.</p>
+  </div>
+</section>
+
+<section data-screen-label="Team" style="padding: clamp(48px, 6vw, 80px) 24px;">
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 34px); color: #12284B; margin: 0 0 8px; text-align: center;">The people behind it</h2>
+    <p style="margin: 0 auto 40px; text-align: center; font-size: 15.5px; color: #7A8AA3; max-width: 480px;">Sample team — replace with your real founders and photos before launch.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 980px; margin: 0 auto;">
+      <sc-for list="{{ team }}" as="tm" hint-placeholder-count="3">
+        <div style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.06); padding: 28px 24px; text-align: center; transition: all 0.25s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 18px 40px rgba(18,40,75,0.12);">
+          <div style="position: relative; width: 108px; height: 108px; margin: 0 auto 16px;">
+            <span style="position: absolute; inset: -8px; background: {{ tm.blob }}; border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%; opacity: 0.16;"></span>
+            <image-slot id="{{ tm.slotId }}" shape="circle" placeholder="Photo" style="position: absolute; inset: 0;"></image-slot>
+          </div>
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #12284B;">{{ tm.name }}</div>
+          <div style="font-size: 13.5px; color: {{ tm.roleColor }}; font-weight: 700; margin: 3px 0 10px;">{{ tm.role }}</div>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #52627C;">{{ tm.bio }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Values" style="padding: clamp(48px, 6vw, 80px) 24px; background: #F7F9FC;">
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 34px); color: #12284B; margin: 0 0 40px; text-align: center;">What we optimize for</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+      <sc-for list="{{ values }}" as="vl" hint-placeholder-count="3">
+        <div style="background: #ffffff; border-radius: 16px; border-top: 4px solid {{ vl.color }}; box-shadow: 0 8px 24px rgba(18,40,75,0.06); padding: 30px 26px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #12284B; margin-bottom: 10px;">{{ vl.title }}</div>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.65; color: #52627C;">{{ vl.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Timeline" style="padding: clamp(48px, 6vw, 80px) 24px;">
+  <div style="max-width: 920px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 34px); color: #12284B; margin: 0 0 40px; text-align: center;">Where we've been, where we're going</h2>
+    <div style="display: flex; flex-direction: column; gap: 0;">
+      <sc-for list="{{ timeline }}" as="tl" hint-placeholder-count="5">
+        <div style="display: flex; gap: 20px;">
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <span style="width: 16px; height: 16px; border-radius: 50%; background: {{ tl.dot }}; border: 3px solid {{ tl.ring }}; box-sizing: border-box; flex-shrink: 0;"></span>
+            <sc-if value="{{ tl.hasBar }}" hint-placeholder-val="{{ true }}">
+              <span style="width: 2.5px; flex: 1; background: #E3E8F0; min-height: 34px;"></span>
+            </sc-if>
+          </div>
+          <div style="padding-bottom: 26px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: {{ tl.yearColor }};">{{ tl.year }}</span>
+              <sc-if value="{{ tl.isFuture }}" hint-placeholder-val="{{ false }}">
+                <span style="background: rgba(27,77,177,0.08); color: #1B4DB1; font-weight: 700; font-size: 10.5px; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px;">ROADMAP</span>
+              </sc-if>
+            </div>
+            <div style="font-size: 15px; color: #33415C; line-height: 1.55; margin-top: 4px;">{{ tl.text }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Press" style="padding: 0 24px clamp(48px, 6vw, 80px); text-align: center;">
+  <p style="margin: 0 0 24px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3B0C6;">As seen in — placeholder logos</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+    <sc-for list="{{ press }}" as="pr" hint-placeholder-count="4">
+      <span style="background: #F7F9FC; border: 1px dashed #D5DEED; border-radius: 999px; padding: 11px 26px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #A3B0C6;">{{ pr }}</span>
+    </sc-for>
+  </div>
+</section>
+
+<dc-import name="CtaBanner" title="Help us kill manual order entry." body="Start with your own inbox — the first 50 orders are free." hint-size="100%,420px"></dc-import>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      team: [
+        { slotId: 'team-1', name: 'Elena Ruiz', role: 'Co-founder & CEO', roleColor: '#1B4DB1', blob: '#1B4DB1', bio: 'Ran operations at a 400-person plumbing distributor. Typed her ten-thousandth PO into SAP and decided it would be the last.' },
+        { slotId: 'team-2', name: 'Tomás Almeida', role: 'Co-founder & CTO', roleColor: '#0E7D68', blob: '#16A085', bio: 'Built document-AI systems for invoice processing. Believes the boring extraction problems are the ones worth solving perfectly.' },
+        { slotId: 'team-3', name: 'Priya Nair', role: 'Head of Connectors', roleColor: '#C4560A', blob: '#F5731E', bio: 'Fifteen years of ERP consulting across SAP and Dynamics. Knows exactly where draft orders go to die, and how to keep them alive.' }
+      ],
+      values: [
+        { color: '#1B4DB1', title: 'The ERP is the truth', body: 'We never keep a second copy of your business. Prices, stock, and customers live in your ERP; OrderFlow reads them fresh and writes back through the front door.' },
+        { color: '#16A085', title: 'Humans on exceptions only', body: 'Automation that needs babysitting is just slower manual work. If an order is clean, no person should ever see it — and if it isn\u2019t, the person should see exactly why.' },
+        { color: '#F5731E', title: 'Boring reliability', body: 'An order desk runs at 7am on invoicing day. We measure ourselves on the weeks nobody notices us: no missed orders, no surprise changes, no downtime.' }
+      ],
+      timeline: [
+        { year: '2023', text: 'First prototype reads 200 real POs for a Duisburg industrial distributor at 91% line accuracy.', dot: '#16A085', ring: '#16A085', yearColor: '#12284B', isFuture: false },
+        { year: '2024', text: 'SAP Business One and Odoo connectors ship. First million order lines processed.', dot: '#16A085', ring: '#16A085', yearColor: '#12284B', isFuture: false },
+        { year: '2025', text: 'WhatsApp intake, pricing rules engine, and the Exception Inbox launch. SOC 2 Type II achieved.', dot: '#16A085', ring: '#16A085', yearColor: '#12284B', isFuture: false },
+        { year: '2026', text: 'Dynamics 365 and Sage X3 go live. Auto-post rate across all customers passes 94%.', dot: '#1B4DB1', ring: 'rgba(27,77,177,0.25)', yearColor: '#1B4DB1', isFuture: false },
+        { year: '2027', text: 'EDI intake, supplier-side confirmations, and forecast signals from order history.', dot: '#ffffff', ring: '#C6CFDD', yearColor: '#7A8AA3', isFuture: true }
+      ].map((t, i, arr) => ({ ...t, hasBar: i < arr.length - 1 })),
+      press: ['Logistics Weekly', 'ERP Today', 'Distribution Journal', 'SaaS Insider']
+    };
+  }
+}
+</script>
+</body>
+</html>

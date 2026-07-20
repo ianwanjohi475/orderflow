@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  @keyframes blobFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+</style>
+</helmet>
+<dc-import name="SiteHeader" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="404" style="min-height: calc(100vh - 76px); display: flex; align-items: center; justify-content: center; padding: 48px 24px; position: relative; overflow: hidden; background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%);">
+  <div style="max-width: 560px; text-align: center; position: relative;">
+    <div style="position: relative; width: 240px; height: 220px; margin: 0 auto 32px;">
+      <span style="position: absolute; left: 10px; top: 20px; width: 150px; height: 150px; background: #1B4DB1; border-radius: 58% 42% 52% 48% / 50% 56% 44% 50%; animation: blobFloat 8s ease-in-out infinite;"></span>
+      <span style="position: absolute; right: 6px; bottom: 4px; width: 110px; height: 110px; background: #16A085; opacity: 0.9; border-radius: 45% 55% 48% 52% / 55% 44% 56% 45%; animation: blobFloat 10s ease-in-out infinite 1s;"></span>
+      <span style="position: absolute; right: 52px; top: 6px; width: 62px; height: 62px; background: #F5731E; border-radius: 52% 48% 55% 45% / 48% 52% 48% 52%; animation: blobFloat 7s ease-in-out infinite 0.4s;"></span>
+      <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 88px; color: #ffffff; text-shadow: 0 6px 24px rgba(18,40,75,0.3);">404</span>
+    </div>
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(26px, 3.2vw, 36px); color: #12284B; margin: 0 0 12px; letter-spacing: -0.01em;">This page slipped through the exception inbox.</h1>
+    <p style="margin: 0 0 30px; font-size: 16px; color: #52627C; line-height: 1.6;">The URL couldn't be matched against our catalog — and unlike your orders, we have no suggested alternatives.</p>
+    <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+      <a href="OrderFlow Website.dc.html" style="background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; padding: 14px 30px; border-radius: 999px; transition: all 0.2s ease; box-shadow: 0 8px 20px rgba(27,77,177,0.28);" style-hover="background: #163F94; color: #ffffff; transform: translateY(-2px);">Back to home</a>
+      <a href="Support.dc.html" style="border: 2px solid #1B4DB1; color: #1B4DB1; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; padding: 12px 30px; border-radius: 999px; transition: all 0.2s ease;" style-hover="background: #1B4DB1; color: #ffffff;">Visit support</a>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+</body>
+</html>

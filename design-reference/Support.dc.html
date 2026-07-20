@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input { font-family: 'DM Sans', sans-serif; }
+</style>
+</helmet>
+<dc-import name="SiteHeader" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="Support hero" style="background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%); padding: clamp(56px, 7vw, 90px) 24px 48px; text-align: center; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: -100px; top: -80px; width: 280px; height: 280px; background: rgba(22,160,133,0.09); border-radius: 55% 45% 50% 50% / 48% 55% 45% 52%;"></div>
+  <div style="position: absolute; right: -110px; bottom: -140px; width: 320px; height: 320px; background: rgba(27,77,177,0.06); border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;"></div>
+  <div style="max-width: 640px; margin: 0 auto; position: relative;">
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 46px); color: #12284B; margin: 0 0 24px; letter-spacing: -0.02em;">How can we help?</h1>
+    <div style="display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1.5px solid #E3E8F0; border-radius: 999px; padding: 6px 8px 6px 22px; box-shadow: 0 12px 32px rgba(18,40,75,0.08);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8AA3" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      <input placeholder="Search docs and FAQs — e.g. 'connect Odoo'" style="flex: 1; border: none; outline: none; font-size: 15px; padding: 10px 0; background: transparent;">
+      <button style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 11px 24px; border-radius: 999px; cursor: pointer;" style-hover="background: #163F94;">Search</button>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Categories" style="padding: 8px 24px 48px;">
+  <div style="max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px;">
+    <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
+      <a href="#faq" style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.06); padding: 26px 24px; color: inherit; display: flex; flex-direction: column; gap: 10px; transition: all 0.25s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 18px 40px rgba(18,40,75,0.12); color: inherit;">
+        <span style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid {{ cat.color }}; color: {{ cat.color }}; display: flex; align-items: center; justify-content: center;">{{ cat.icon }}</span>
+        <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16.5px; color: #12284B;">{{ cat.title }}</span>
+        <span style="font-size: 13.5px; color: #52627C; line-height: 1.5;">{{ cat.desc }}</span>
+        <span style="font-size: 12.5px; color: #A3B0C6;">{{ cat.count }} articles</span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<section id="faq" data-screen-label="FAQ" style="padding: 24px 24px clamp(56px, 7vw, 90px); scroll-margin-top: 90px;">
+  <div style="max-width: 760px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: #12284B; margin: 0 0 28px; text-align: center;">Frequently asked</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+        <div style="background: #ffffff; border: 1px solid {{ q.border }}; border-radius: 14px; box-shadow: 0 4px 14px rgba(18,40,75,0.05); overflow: hidden;">
+          <button onClick="{{ q.toggle }}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: 'Poppins', sans-serif;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: {{ q.plusBg }}; color: {{ q.plusColor }}; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0; transition: all 0.25s ease; transform: {{ q.plusTransform }};">+</span>
+            <span style="font-weight: 600; font-size: 15.5px; color: #12284B;">{{ q.question }}</span>
+          </button>
+          <div style="max-height: {{ q.panelMax }}; opacity: {{ q.panelOpacity }}; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease;">
+            <p style="margin: 0; padding: 0 20px 18px 62px; font-size: 14.5px; line-height: 1.65; color: #52627C;">{{ q.answer }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="text-align: center; margin-top: 36px; font-size: 14.5px; color: #52627C;">Still stuck? Email <a href="#" style="font-weight: 700;">help@orderflow.io</a> — median first reply is 47 minutes on business days.</div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: -1 };
+  icon(paths) {
+    return React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      paths.map((d, i) => React.createElement('path', { key: i, d })));
+  }
+  renderVals() {
+    const faqDefs = [
+      { q: 'How long does setup take?', a: 'Most teams connect their inbox on day one and their ERP within the first week. Auto-posting typically starts in week two, once the catalog sync has run and you\u2019ve approved a handful of orders to confirm the mapping.' },
+      { q: 'Does OrderFlow change anything in my ERP configuration?', a: 'No. It uses each ERP\u2019s standard API to create draft sales orders — the same thing a user typing would create. No custom fields, no schema changes, and read-only access until you approve the first post.' },
+      { q: 'What happens to orders the AI can\u2019t read?', a: 'They land in the Exception Inbox with the original document attached and the specific problem flagged. Nothing is silently dropped — every incoming order ends as either a posted order, a resolved exception, or an explicit rejection.' },
+      { q: 'Can my customers keep ordering exactly as they do now?', a: 'Yes — that\u2019s the point. Email, PDF, Excel, WhatsApp photos: no portal, no template, no behavior change for your customers.' },
+      { q: 'Who can see our order data?', a: 'Only your team. Data is stored encrypted in EU data centers, never used to train shared models, and deletable on request. SOC 2 Type II report available under NDA.' },
+      { q: 'What if we cancel?', a: 'Every order already posted lives in your ERP, so there is no lock-in and nothing to export. Your document archive is available for download for 90 days after cancellation.' }
+    ];
+    const faqs = faqDefs.map((d, i) => {
+      const open = this.state.open === i;
+      return {
+        question: d.q, answer: d.a,
+        toggle: () => this.setState({ open: open ? -1 : i }),
+        border: open ? '#1B4DB1' : '#E8ECF3',
+        plusBg: open ? '#1B4DB1' : '#F0F4FB', plusColor: open ? '#ffffff' : '#1B4DB1',
+        plusTransform: open ? 'rotate(45deg)' : 'rotate(0deg)',
+        panelMax: open ? '300px' : '0px', panelOpacity: open ? 1 : 0
+      };
+    });
+    return {
+      faqs,
+      categories: [
+        { icon: this.icon(['M5 12h14', 'M12 5v14']), color: '#1B4DB1', title: 'Getting started', desc: 'Inbox setup, first orders, and the onboarding checklist.', count: 12 },
+        { icon: this.icon(['M9 3v6a3 3 0 0 1-6 0V3', 'M6 12v9', 'M18 3v4', 'M15 10h6l-3 5h3l-4 6v-7h-3z']), color: '#16A085', title: 'Integrations', desc: 'Connector guides for SAP, Odoo, QuickBooks, Sage, Dynamics.', count: 18 },
+        { icon: this.icon(['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']), color: '#F5731E', title: 'Billing', desc: 'Plans, per-order pricing, invoices, and usage limits.', count: 8 },
+        { icon: this.icon(['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4']), color: '#12284B', title: 'Security', desc: 'Data handling, access control, SOC 2, and GDPR.', count: 9 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

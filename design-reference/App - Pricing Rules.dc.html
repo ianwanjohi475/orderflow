@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  select { font-family: 'DM Sans', sans-serif; }
+</style>
+</helmet>
+<div data-screen-label="Pricing rules" style="display: flex; min-height: 100vh;">
+  <div style="position: sticky; top: 0; height: 100vh; flex-shrink: 0;">
+    <dc-import name="AppSidebar" active="Pricing rules" hint-size="216px,100vh"></dc-import>
+  </div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <div style="position: sticky; top: 0; z-index: 50;">
+      <dc-import name="AppTopbar" hint-size="100%,60px"></dc-import>
+    </div>
+    <main style="padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; align-items: start;">
+      <!-- Rules list -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #12284B; margin: 0;">Pricing rules</h1>
+          <span style="font-size: 13px; color: #7A8AA3;">applied top to bottom · first match wins</span>
+          <span style="flex: 1;"></span>
+          <button style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; padding: 10px 20px; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 12px rgba(27,77,177,0.25); transition: all 0.2s ease;" style-hover="background: #163F94; transform: translateY(-1px);">+ New rule</button>
+        </div>
+        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="5">
+          <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); padding: 16px 18px; display: flex; align-items: center; gap: 14px; border: 1px solid {{ r.border }}; opacity: {{ r.opacity }}; transition: all 0.2s ease;" style-hover="box-shadow: 0 12px 28px rgba(18,40,75,0.1);">
+            <span title="Drag to reorder" style="cursor: grab; color: #C6CFDD; display: flex; flex-direction: column; gap: 3px; padding: 4px;">
+              <span style="display: flex; gap: 3px;"><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span></span>
+              <span style="display: flex; gap: 3px;"><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span></span>
+              <span style="display: flex; gap: 3px;"><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: currentColor;"></span></span>
+            </span>
+            <span style="width: 26px; height: 26px; border-radius: 50%; background: rgba(27,77,177,0.08); color: #1B4DB1; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ r.n }}</span>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: #12284B;">{{ r.name }}</div>
+              <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span style="background: rgba(27,77,177,0.07); color: #1B4DB1; font-weight: 600; padding: 2px 9px; border-radius: 999px;">IF {{ r.cond }}</span>
+                <span>→</span>
+                <span style="background: rgba(22,160,133,0.1); color: #0E7D68; font-weight: 600; padding: 2px 9px; border-radius: 999px;">{{ r.action }}</span>
+              </div>
+            </div>
+            <span style="font-size: 11.5px; color: #A3B0C6; white-space: nowrap;">{{ r.fired }}</span>
+            <button onClick="{{ r.toggle }}" aria-label="Enable rule" style="width: 38px; height: 22px; border-radius: 999px; background: {{ r.trackBg }}; position: relative; border: none; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0;">
+              <span style="position: absolute; top: 2px; left: {{ r.knobLeft }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Test panel -->
+      <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 10px 28px rgba(18,40,75,0.08); padding: 26px; position: sticky; top: 84px;">
+        <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: #12284B; margin: 0 0 6px;">Test a rule</h2>
+        <p style="margin: 0 0 18px; font-size: 13px; color: #7A8AA3; line-height: 1.5;">Pick a scenario and see the computed price and which rule fires.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+          <div>
+            <label style="font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Customer</label>
+            <select onChange="{{ setCustomer }}" style="width: 100%; border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 11px 12px; font-size: 13.5px; outline: none; background: #ffffff; color: #33415C; box-sizing: border-box;">
+              <option>Bergmann Industrial (price list B)</option>
+              <option>Van Dijk Wholesale (price list A)</option>
+              <option>Costa Building Supply (price list C)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Product</label>
+            <select onChange="{{ setProduct }}" style="width: 100%; border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 11px 12px; font-size: 13.5px; outline: none; background: #ffffff; color: #33415C; box-sizing: border-box;">
+              <option>VLV-2200 — Ball valve 2" brass (list € 18.90)</option>
+              <option>HOS-509 — Hydraulic hose DN12 (list € 47.80)</option>
+              <option>GSK-118 — Gasket set NBR (list € 0.84)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Quantity — {{ qty }}</label>
+            <input type="range" min="1" max="500" step="1" value="{{ qty }}" onChange="{{ setQty }}" style="width: 100%; accent-color: #1B4DB1; height: 30px; cursor: pointer;">
+          </div>
+        </div>
+        <div style="background: #12284B; border-radius: 14px; padding: 20px 22px; position: relative; overflow: hidden;">
+          <div style="position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; background: #16A085; opacity: 0.35; border-radius: 55% 45% 48% 52% / 50% 55% 45% 50%;"></div>
+          <div style="position: relative;">
+            <div style="font-size: 12px; color: #8FA3C4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Computed price</div>
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 32px; color: #ffffff; margin: 4px 0 2px;">{{ testPrice }}<span style="font-size: 14px; font-weight: 600; color: #8FA3C4;"> / unit</span></div>
+            <div style="font-size: 12.5px; color: #B8C6DE;">{{ testBreakdown }}</div>
+            <div style="display: inline-flex; align-items: center; gap: 7px; background: rgba(22,160,133,0.2); color: #7BE0C8; font-weight: 700; font-size: 12px; padding: 5px 13px; border-radius: 999px; margin-top: 12px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              {{ firedRule }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { enabled: [true, true, true, false, true], qty: 60, customer: 0, product: 0 };
+  renderVals() {
+    const ruleDefs = [
+      { name: 'Key-account price list', cond: 'customer group = Key accounts', action: 'apply price list B', fired: 'fired 214× this week' },
+      { name: 'Valve volume break', cond: 'category = Valves AND qty ≥ 50', action: '−8% discount', fired: 'fired 61× this week' },
+      { name: 'Hose fixed contract price', cond: 'customer = Van Dijk AND SKU = HOS-509', action: 'fixed € 44.50', fired: 'fired 18× this week' },
+      { name: 'Clearance: legacy flanges', cond: 'category = Flanges (legacy)', action: '−20% discount', fired: 'disabled' },
+      { name: 'Fallback standard list', cond: 'no other rule matched', action: 'apply standard price list', fired: 'fired 890× this week' }
+    ];
+    const rules = ruleDefs.map((r, i) => {
+      const on = this.state.enabled[i];
+      return {
+        ...r, n: i + 1,
+        opacity: on ? 1 : 0.55,
+        border: on ? '#E8ECF3' : '#EEF1F6',
+        toggle: () => { const e = [...this.state.enabled]; e[i] = !e[i]; this.setState({ enabled: e }); },
+        trackBg: on ? '#16A085' : '#D8DFEA',
+        knobLeft: on ? '18px' : '2px'
+      };
+    });
+    const listPrices = [18.90, 47.80, 0.84];
+    const base = listPrices[this.state.product];
+    let price = base, fired = 'Rule 5 — Fallback standard list', breakdown = 'Standard list price';
+    if (this.state.customer === 0) { price = base * 0.95; fired = 'Rule 1 — Key-account price list'; breakdown = 'Price list B = list − 5%'; }
+    if (this.state.product === 0 && this.state.qty >= 50 && this.state.enabled[1]) { price = price * 0.92; fired = 'Rule 2 — Valve volume break'; breakdown = 'Price list ' + (this.state.customer === 0 ? 'B' : 'A/C') + ' − 8% volume break (qty ≥ 50)'; }
+    if (this.state.product === 1 && this.state.customer === 1 && this.state.enabled[2]) { price = 44.50; fired = 'Rule 3 — Hose fixed contract price'; breakdown = 'Fixed contract price, overrides lists'; }
+    return {
+      rules,
+      qty: this.state.qty,
+      setQty: (e) => this.setState({ qty: Number(e.target.value) }),
+      setCustomer: (e) => this.setState({ customer: e.target.selectedIndex }),
+      setProduct: (e) => this.setState({ product: e.target.selectedIndex }),
+      testPrice: '€ ' + price.toFixed(2),
+      testBreakdown: breakdown,
+      firedRule: fired
+    };
+  }
+}
+</script>
+</body>
+</html>

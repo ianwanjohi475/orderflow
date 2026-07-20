@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="Blog" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="Featured post" style="background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%); padding: clamp(48px, 6vw, 80px) 24px 40px;">
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); color: #12284B; margin: 0 0 32px; letter-spacing: -0.02em;">The order desk blog</h1>
+    <a href="Blog Post.dc.html" style="display: flex; flex-wrap: wrap; background: #ffffff; border: 1px solid #E8ECF3; border-radius: 20px; box-shadow: 0 16px 44px rgba(18,40,75,0.09); overflow: hidden; color: inherit; transition: all 0.25s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 26px 60px rgba(18,40,75,0.14); color: inherit;">
+      <div style="flex: 1 1 420px; min-width: 300px; min-height: 300px; position: relative; background: #F0F4FB;">
+        <image-slot id="blog-featured" shape="rect" placeholder="Featured image — warehouse team at a packing desk" style="position: absolute; inset: 0;"></image-slot>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 300px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+        <span style="align-self: flex-start; background: rgba(245,115,30,0.1); color: #C4560A; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 999px;">OPERATIONS</span>
+        <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); color: #12284B; margin: 0; line-height: 1.25; text-wrap: pretty;">The true cost of a mistyped purchase order (it isn't the retyping)</h2>
+        <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: #52627C;">A wrong SKU costs 11 minutes to type — and €340 on average once returns, re-shipping, and the credit memo land. We traced 1,200 order errors to find where the money actually goes.</p>
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
+          <span style="width: 38px; height: 38px; border-radius: 50%; background: rgba(27,77,177,0.1); color: #1B4DB1; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">ER</span>
+          <span style="font-size: 13.5px; color: #7A8AA3;"><b style="color: #12284B;">Elena Ruiz</b> · Jul 14, 2026 · 8 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section data-screen-label="Post grid" style="padding: 24px 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 1240px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px;">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="6">
+        <a href="Blog Post.dc.html" style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.06); overflow: hidden; color: inherit; display: flex; flex-direction: column; transition: all 0.25s ease;" style-hover="transform: translateY(-5px); box-shadow: 0 18px 40px rgba(18,40,75,0.12); color: inherit;">
+          <div style="height: 180px; position: relative; background: #F0F4FB;">
+            <image-slot id="{{ p.slotId }}" shape="rect" placeholder="{{ p.imgHint }}" style="position: absolute; inset: 0;"></image-slot>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+            <span style="align-self: flex-start; background: {{ p.chipBg }}; color: {{ p.chipColor }}; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 999px;">{{ p.category }}</span>
+            <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #12284B; margin: 0; line-height: 1.3; text-wrap: pretty;">{{ p.title }}</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #52627C; flex: 1;">{{ p.excerpt }}</p>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
+              <span style="width: 30px; height: 30px; border-radius: 50%; background: {{ p.avatarBg }}; color: #ffffff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center;">{{ p.initials }}</span>
+              <span style="font-size: 12.5px; color: #7A8AA3;"><b style="color: #12284B;">{{ p.author }}</b> · {{ p.date }}</span>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 44px;">
+      <button style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #1B4DB1; color: #ffffff; font-weight: 700; cursor: pointer;">1</button>
+      <button style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; cursor: pointer;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">2</button>
+      <button style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; cursor: pointer;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">3</button>
+      <button style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; cursor: pointer;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">›</button>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const cats = {
+      ops: { category: 'OPERATIONS', chipBg: 'rgba(245,115,30,0.1)', chipColor: '#C4560A' },
+      ai: { category: 'AI & EXTRACTION', chipBg: 'rgba(22,160,133,0.1)', chipColor: '#0E7D68' },
+      erp: { category: 'ERP', chipBg: 'rgba(27,77,177,0.08)', chipColor: '#1B4DB1' },
+      product: { category: 'PRODUCT NEWS', chipBg: 'rgba(18,40,75,0.08)', chipColor: '#12284B' }
+    };
+    return {
+      posts: [
+        { slotId: 'blog-1', imgHint: 'Photo — spreadsheet on a laptop', ...cats.ai, title: 'Why "95% accuracy" means nothing without a confidence score', excerpt: 'Accuracy averages hide the lines that matter. What to ask any document-AI vendor before you trust it with real orders.', author: 'Tomás Almeida', initials: 'TA', avatarBg: '#16A085', date: 'Jul 8, 2026' },
+        { slotId: 'blog-2', imgHint: 'Photo — warehouse aisle', ...cats.ops, title: 'The 7am order rush: staffing an order desk without burning people out', excerpt: 'Order volume isn\u2019t flat, but headcount is. How distributors handle the Monday-morning PO pile without weekend shifts.', author: 'Elena Ruiz', initials: 'ER', avatarBg: '#1B4DB1', date: 'Jun 30, 2026' },
+        { slotId: 'blog-3', imgHint: 'Photo — SAP screen close-up', ...cats.erp, title: 'Draft orders vs. direct posting: where automation should stop in SAP', excerpt: 'Posting straight to a confirmed sales order feels efficient — until it isn\u2019t. Where we draw the line, and why.', author: 'Priya Nair', initials: 'PN', avatarBg: '#F5731E', date: 'Jun 22, 2026' },
+        { slotId: 'blog-4', imgHint: 'Photo — phone with WhatsApp order', ...cats.ai, title: 'Reading handwritten orders from WhatsApp photos: what actually works', excerpt: 'Field customers won\u2019t stop sending photos of paper lists. The OCR pipeline that gets them into Odoo anyway.', author: 'Tomás Almeida', initials: 'TA', avatarBg: '#16A085', date: 'Jun 15, 2026' },
+        { slotId: 'blog-5', imgHint: 'Photo — team at whiteboard', ...cats.product, title: 'June release: duplicate detection across channels, Sage X3 connector', excerpt: 'The same PO arriving twice by email and WhatsApp is now caught automatically — plus per-site stock checks for X3.', author: 'Priya Nair', initials: 'PN', avatarBg: '#F5731E', date: 'Jun 5, 2026' },
+        { slotId: 'blog-6', imgHint: 'Photo — calculator and invoices', ...cats.ops, title: 'How to calculate what manual order entry really costs you', excerpt: 'A worksheet: minutes per order, error rates, and the downstream costs most ops managers never put in the spreadsheet.', author: 'Elena Ruiz', initials: 'ER', avatarBg: '#1B4DB1', date: 'May 28, 2026' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

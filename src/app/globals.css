@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-body text-ink antialiased;
+}
+
+input[type="range"] {
+  accent-color: #1b4db1;
+}
+
+/* Keyframes referenced from inline styles (Tailwind only emits keyframes
+   for its own animate-* utilities). */
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes flowPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}

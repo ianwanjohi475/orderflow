@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input { font-family: 'DM Sans', sans-serif; }
+</style>
+</helmet>
+<div data-screen-label="Settings" style="display: flex; min-height: 100vh;">
+  <div style="position: sticky; top: 0; height: 100vh; flex-shrink: 0;">
+    <dc-import name="AppSidebar" active="Settings" hint-size="216px,100vh"></dc-import>
+  </div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <div style="position: sticky; top: 0; z-index: 50;">
+      <dc-import name="AppTopbar" hint-size="100%,60px"></dc-import>
+    </div>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 1020px;">
+      <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #12284B; margin: 0;">Settings</h1>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+          <button onClick="{{ tb.pick }}" style="border: 1.5px solid {{ tb.border }}; background: {{ tb.bg }}; color: {{ tb.color }}; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; padding: 9px 18px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;">{{ tb.label }}</button>
+        </sc-for>
+      </div>
+
+      <!-- TEAM -->
+      <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}">
+        <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 22px 24px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B;">Team & roles</div>
+            <span style="flex: 1;"></span>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input placeholder="colleague@acme-supply.com" style="border: 1.5px solid #E3E8F0; border-radius: 999px; padding: 10px 18px; font-size: 13px; outline: none; width: 230px;" style-focus="border-color: #1B4DB1;">
+              <button onClick="{{ invite }}" style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; padding: 10px 20px; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 12px rgba(27,77,177,0.25);" style-hover="background: #163F94;">{{ inviteLabel }}</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ members }}" as="m" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 14px; border: 1px solid #E8ECF3; border-radius: 12px; padding: 12px 16px; flex-wrap: wrap; opacity: {{ m.opacity }};">
+                <span style="width: 36px; height: 36px; border-radius: 50%; background: {{ m.avatarBg }}; color: #ffffff; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center;">{{ m.initials }}</span>
+                <div style="flex: 1; min-width: 160px;">
+                  <div style="font-weight: 700; font-size: 13.5px; color: #12284B;">{{ m.name }}</div>
+                  <div style="font-size: 12.5px; color: #7A8AA3;">{{ m.email }}</div>
+                </div>
+                <sc-if value="{{ m.pending }}" hint-placeholder-val="{{ false }}">
+                  <span style="background: rgba(245,166,35,0.15); color: #B07607; font-weight: 700; font-size: 11px; padding: 4px 11px; border-radius: 999px;">Invite pending</span>
+                </sc-if>
+                <div style="display: flex; gap: 6px;">
+                  <sc-for list="{{ m.roles }}" as="rl" hint-placeholder-count="3">
+                    <button onClick="{{ rl.pick }}" style="border: 1.5px solid {{ rl.border }}; background: {{ rl.bg }}; color: {{ rl.color }}; font-weight: 600; font-size: 12px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;">{{ rl.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- AUTO-POST -->
+      <sc-if value="{{ isRules }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B; margin-bottom: 18px;">Auto-post rules</div>
+          <div style="background: #F7F9FC; border-radius: 14px; padding: 20px 22px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 8px;">
+              <label style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Auto-post orders above confidence</label>
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: #1B4DB1;">{{ threshold }}%</span>
+            </div>
+            <input type="range" min="80" max="100" step="1" value="{{ threshold }}" onChange="{{ setThreshold }}" style="width: 100%; accent-color: #1B4DB1; height: 30px; cursor: pointer;">
+            <div style="font-size: 12.5px; color: #7A8AA3;">Below this, orders wait in the exception inbox.</div>
+          </div>
+          <div style="background: #F7F9FC; border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 220px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Order value cap for auto-post</div>
+              <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 3px;">Orders above this always get a human look, regardless of confidence.</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-weight: 700; color: #12284B;">€</span>
+              <input type="number" value="{{ valueCap }}" onChange="{{ setValueCap }}" style="width: 110px; border: 1.5px solid #E3E8F0; border-radius: 10px; padding: 10px 12px; font-size: 15px; font-weight: 700; color: #12284B; outline: none; text-align: right;" style-focus="border-color: #1B4DB1;">
+            </div>
+          </div>
+          <div style="background: #F7F9FC; border-radius: 14px; padding: 20px 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 220px;">
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Business hours only</div>
+              <div style="font-size: 12.5px; color: #7A8AA3; margin-top: 3px;">Hold auto-posting outside Mon–Fri 06:00–20:00 (orders still extract & validate).</div>
+            </div>
+            <button onClick="{{ toggleHours }}" aria-label="Business hours only" style="width: 44px; height: 25px; border-radius: 999px; background: {{ hoursTrack }}; position: relative; border: none; cursor: pointer; transition: background 0.2s ease;">
+              <span style="position: absolute; top: 2px; left: {{ hoursKnob }}; width: 21px; height: 21px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span>
+            </button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- BILLING -->
+      <sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+          <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B;">Growth plan</span>
+              <span style="background: rgba(245,115,30,0.12); color: #C4560A; font-weight: 700; font-size: 11px; padding: 4px 11px; border-radius: 999px;">€0.49 / order + €99 base</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: #7A8AA3; margin-bottom: 6px;"><span>Orders used this month</span><b style="color: #12284B;">1,483 / 2,000</b></div>
+            <div style="height: 12px; background: #F0F3F8; border-radius: 999px; margin-bottom: 8px;"><div style="height: 12px; width: 74%; background: linear-gradient(90deg, #1B4DB1, #16A085); border-radius: 999px;"></div></div>
+            <div style="font-size: 12.5px; color: #7A8AA3; margin-bottom: 18px;">On pace for ~1,860 orders — inside plan volume.</div>
+            <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E8ECF3; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;">
+              <span style="width: 40px; height: 26px; border-radius: 5px; background: #12284B; color: #ffffff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; letter-spacing: 0.08em;">VISA</span>
+              <span style="font-size: 13.5px; color: #33415C;">•••• 4421 · expires 09/27</span>
+              <span style="flex: 1;"></span>
+              <button style="border: none; background: none; color: #1B4DB1; font-weight: 600; font-size: 12.5px; cursor: pointer; font-family: 'DM Sans', sans-serif;" style-hover="color: #16A085;">Update</button>
+            </div>
+            <a href="Pricing.dc.html" style="display: inline-block; border: 2px solid #1B4DB1; color: #1B4DB1; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; padding: 10px 24px; border-radius: 999px; transition: all 0.2s ease;" style-hover="background: #1B4DB1; color: #ffffff;">Compare plans</a>
+          </div>
+          <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B; margin-bottom: 14px;">Invoices</div>
+            <div style="display: flex; flex-direction: column;">
+              <sc-for list="{{ invoices }}" as="iv" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #F0F3F8; font-size: 13px;">
+                  <span style="font-weight: 700; color: #12284B; width: 84px;">{{ iv.month }}</span>
+                  <span style="color: #7A8AA3; flex: 1;">{{ iv.orders }} orders</span>
+                  <span style="font-weight: 700; color: #12284B;">{{ iv.amount }}</span>
+                  <span style="background: rgba(22,160,133,0.12); color: #0E7D68; font-weight: 700; font-size: 10.5px; padding: 3px 10px; border-radius: 999px;">Paid</span>
+                  <a href="#" style="font-weight: 600; font-size: 12.5px;">PDF</a>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- NOTIFICATIONS -->
+      <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B; margin-bottom: 4px;">Notifications</div>
+          <div style="font-size: 13px; color: #7A8AA3; margin-bottom: 18px;">Per event, choose email and/or Slack (#order-desk).</div>
+          <div style="display: grid; grid-template-columns: 1fr 90px 90px; gap: 10px 16px; align-items: center; max-width: 560px;">
+            <span></span>
+            <span style="font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em; text-align: center;">Email</span>
+            <span style="font-size: 12px; font-weight: 700; color: #7A8AA3; text-transform: uppercase; letter-spacing: 0.04em; text-align: center;">Slack</span>
+            <sc-for list="{{ notifRows }}" as="nr" hint-placeholder-count="5">
+              <span style="font-size: 14px; color: #33415C; padding: 8px 0; border-top: 1px solid #F0F3F8;">{{ nr.label }}</span>
+              <span style="text-align: center; border-top: 1px solid #F0F3F8; padding: 8px 0;">
+                <button onClick="{{ nr.toggleEmail }}" aria-label="Email toggle" style="width: 38px; height: 22px; border-radius: 999px; background: {{ nr.emailTrack }}; position: relative; border: none; cursor: pointer; transition: background 0.2s ease;"><span style="position: absolute; top: 2px; left: {{ nr.emailKnob }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span></button>
+              </span>
+              <span style="text-align: center; border-top: 1px solid #F0F3F8; padding: 8px 0;">
+                <button onClick="{{ nr.toggleSlack }}" aria-label="Slack toggle" style="width: 38px; height: 22px; border-radius: 999px; background: {{ nr.slackTrack }}; position: relative; border: none; cursor: pointer; transition: background 0.2s ease;"><span style="position: absolute; top: 2px; left: {{ nr.slackKnob }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span></button>
+              </span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- AUDIT -->
+      <sc-if value="{{ isAudit }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); overflow: hidden;">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid #F0F3F8; flex-wrap: wrap;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B;">Audit log</div>
+            <span style="flex: 1;"></span>
+            <button style="border: 1.5px solid #E3E8F0; background: #ffffff; color: #52627C; font-weight: 600; font-size: 12.5px; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-family: 'DM Sans', sans-serif;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">Export CSV</button>
+          </div>
+          <sc-for list="{{ audit }}" as="au" hint-placeholder-count="6">
+            <div style="display: flex; gap: 14px; padding: 13px 22px; border-bottom: 1px solid #F0F3F8; align-items: center; flex-wrap: wrap;">
+              <span style="width: 30px; height: 30px; border-radius: 50%; background: {{ au.avatarBg }}; color: #ffffff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ au.who }}</span>
+              <span style="flex: 1; font-size: 13.5px; color: #33415C; min-width: 240px;">{{ au.text }}</span>
+              <span style="background: {{ au.chipBg }}; color: {{ au.chipColor }}; font-weight: 700; font-size: 10.5px; padding: 3px 10px; border-radius: 999px;">{{ au.kind }}</span>
+              <span style="font-size: 12px; color: #A3B0C6; white-space: nowrap;">{{ au.time }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- SECURITY -->
+      <sc-if value="{{ isSecurity }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+          <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 6px;">
+              <div style="flex: 1;">
+                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B;">Two-factor authentication</div>
+                <div style="font-size: 13px; color: #7A8AA3; margin-top: 4px; line-height: 1.5;">Require an authenticator code for every sign-in. Applies to all team members on next login.</div>
+              </div>
+              <button onClick="{{ toggle2fa }}" aria-label="2FA toggle" style="width: 44px; height: 25px; border-radius: 999px; background: {{ tfaTrack }}; position: relative; border: none; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0;">
+                <span style="position: absolute; top: 2px; left: {{ tfaKnob }}; width: 21px; height: 21px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(18,40,75,0.25); transition: left 0.2s ease;"></span>
+              </button>
+            </div>
+            <sc-if value="{{ tfaOn }}" hint-placeholder-val="{{ true }}">
+              <div style="display: inline-flex; align-items: center; gap: 7px; background: rgba(22,160,133,0.1); color: #0E7D68; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 999px; margin-top: 10px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                Enforced for 4 of 4 members
+              </div>
+            </sc-if>
+          </div>
+          <div style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(18,40,75,0.07); padding: 24px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B; margin-bottom: 14px;">Active sessions</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ sessions }}" as="ss" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E8ECF3; border-radius: 12px; padding: 11px 14px;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ ss.dot }}; flex-shrink: 0;"></span>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 13px; color: #12284B;">{{ ss.device }}</div>
+                    <div style="font-size: 12px; color: #7A8AA3;">{{ ss.meta }}</div>
+                  </div>
+                  <sc-if value="{{ ss.canRevoke }}" hint-placeholder-val="{{ false }}">
+                    <button style="border: none; background: none; color: #E14B4B; font-weight: 600; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif;" style-hover="text-decoration: underline;">Sign out</button>
+                  </sc-if>
+                  <sc-if value="{{ ss.isCurrent }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-size: 11.5px; color: #0E7D68; font-weight: 700;">This device</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    tab: 'Team & roles', invited: false, threshold: 95, valueCap: 10000, hours: false, tfa: true,
+    memberRoles: ['Admin', 'Reviewer', 'Reviewer', 'Viewer'],
+    notif: [[true, true], [true, false], [false, true], [true, false], [false, false]]
+  };
+  renderVals() {
+    const t = this.state.tab;
+    const tabLabels = ['Team & roles', 'Auto-post rules', 'Notifications', 'Billing & usage', 'Audit log', 'Security'];
+    const tabs = tabLabels.map(label => {
+      const on = t === label;
+      return {
+        label, pick: () => this.setState({ tab: label }),
+        border: on ? '#1B4DB1' : '#E3E8F0', bg: on ? '#1B4DB1' : '#ffffff',
+        color: on ? '#ffffff' : '#52627C'
+      };
+    });
+    const memberDefs = [
+      { name: 'Marta Kowalski', email: 'marta@acme-supply.com', initials: 'MK', avatarBg: '#16A085', pending: false },
+      { name: 'Jonas Timmermann', email: 'jonas@acme-supply.com', initials: 'JT', avatarBg: '#1B4DB1', pending: false },
+      { name: 'Ana Duarte', email: 'ana@acme-supply.com', initials: 'AD', avatarBg: '#F5731E', pending: false },
+      { name: 'ops@acme-supply.com', email: 'Shared mailbox — read only', initials: 'OP', avatarBg: '#7A8AA3', pending: true }
+    ];
+    const members = memberDefs.map((m, i) => ({
+      ...m, opacity: m.pending ? 0.75 : 1,
+      roles: ['Admin', 'Reviewer', 'Viewer'].map(role => {
+        const on = this.state.memberRoles[i] === role;
+        return {
+          label: role,
+          pick: () => { const r = [...this.state.memberRoles]; r[i] = role; this.setState({ memberRoles: r }); },
+          border: on ? '#1B4DB1' : '#E3E8F0', bg: on ? 'rgba(27,77,177,0.06)' : '#ffffff',
+          color: on ? '#1B4DB1' : '#7A8AA3'
+        };
+      })
+    }));
+    const notifLabels = ['New exception raised', 'Order auto-posted', 'Posting failed', 'Daily summary (07:00)', 'Catalog sync errors'];
+    const notifRows = notifLabels.map((label, i) => {
+      const [em, sl] = this.state.notif[i];
+      const upd = (col) => {
+        const n = this.state.notif.map(r => [...r]);
+        n[i][col] = !n[i][col];
+        this.setState({ notif: n });
+      };
+      return {
+        label,
+        toggleEmail: () => upd(0), toggleSlack: () => upd(1),
+        emailTrack: em ? '#16A085' : '#D8DFEA', emailKnob: em ? '18px' : '2px',
+        slackTrack: sl ? '#16A085' : '#D8DFEA', slackKnob: sl ? '18px' : '2px'
+      };
+    });
+    return {
+      tabs,
+      isTeam: t === 'Team & roles', isRules: t === 'Auto-post rules', isNotif: t === 'Notifications',
+      isBilling: t === 'Billing & usage', isAudit: t === 'Audit log', isSecurity: t === 'Security',
+      members, notifRows,
+      invite: () => { this.setState({ invited: true }); setTimeout(() => this.setState({ invited: false }), 2000); },
+      inviteLabel: this.state.invited ? 'Invite sent ✓' : 'Invite',
+      threshold: this.state.threshold,
+      setThreshold: (e) => this.setState({ threshold: Number(e.target.value) }),
+      valueCap: this.state.valueCap,
+      setValueCap: (e) => this.setState({ valueCap: Number(e.target.value) || 0 }),
+      toggleHours: () => this.setState({ hours: !this.state.hours }),
+      hoursTrack: this.state.hours ? '#16A085' : '#D8DFEA',
+      hoursKnob: this.state.hours ? '21px' : '2px',
+      toggle2fa: () => this.setState({ tfa: !this.state.tfa }),
+      tfaOn: this.state.tfa,
+      tfaTrack: this.state.tfa ? '#16A085' : '#D8DFEA',
+      tfaKnob: this.state.tfa ? '21px' : '2px',
+      invoices: [
+        { month: 'Jun 2026', orders: '1,912', amount: '€ 1,035.88' },
+        { month: 'May 2026', orders: '1,764', amount: '€ 963.36' },
+        { month: 'Apr 2026', orders: '1,588', amount: '€ 877.12' },
+        { month: 'Mar 2026', orders: '1,240', amount: '€ 706.60' }
+      ],
+      audit: [
+        { who: 'MK', avatarBg: '#16A085', text: 'Approved PO-8838 with corrected SKU PRD-441B — alias saved', kind: 'Approval', chipBg: 'rgba(22,160,133,0.12)', chipColor: '#0E7D68', time: 'Today 09:24' },
+        { who: 'AI', avatarBg: '#12284B', text: 'Auto-posted PO-8848 → SO 4500128851 (confidence 99.1%)', kind: 'Auto-post', chipBg: 'rgba(27,77,177,0.1)', chipColor: '#1B4DB1', time: 'Today 09:52' },
+        { who: 'JT', avatarBg: '#1B4DB1', text: 'Rejected PO-8814 — duplicate of PO-8791, sender notified', kind: 'Rejection', chipBg: 'rgba(225,75,75,0.1)', chipColor: '#E14B4B', time: 'Today 08:47' },
+        { who: 'MK', avatarBg: '#16A085', text: 'Changed auto-post threshold 93% → 95%', kind: 'Settings', chipBg: 'rgba(122,138,163,0.14)', chipColor: '#52627C', time: 'Yesterday' },
+        { who: 'AD', avatarBg: '#F5731E', text: 'Edited line 3 qty 50 → 60 on PO-8811 before approval', kind: 'Edit', chipBg: 'rgba(245,166,35,0.15)', chipColor: '#B07607', time: 'Yesterday' },
+        { who: 'MK', avatarBg: '#16A085', text: 'Invited ops@acme-supply.com as Viewer', kind: 'Team', chipBg: 'rgba(122,138,163,0.14)', chipColor: '#52627C', time: 'Jul 16' }
+      ],
+      sessions: [
+        { device: 'Chrome on Windows — Duisburg, DE', meta: 'Signed in 07:41 today', dot: '#16A085', isCurrent: true, canRevoke: false },
+        { device: 'Safari on iPhone — Duisburg, DE', meta: 'Last active 2 h ago', dot: '#A3B0C6', isCurrent: false, canRevoke: true },
+        { device: 'Edge on Windows — Essen, DE', meta: 'Last active Jul 15', dot: '#A3B0C6', isCurrent: false, canRevoke: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

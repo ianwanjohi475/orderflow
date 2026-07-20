@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<dc-import name="SiteHeader" active="Blog" hint-size="100%,76px"></dc-import>
+
+<article data-screen-label="Blog post" style="padding: clamp(40px, 5vw, 64px) 24px 0;">
+  <div style="max-width: 1060px; margin: 0 auto;">
+    <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+      <span style="display: inline-block; background: rgba(245,115,30,0.1); color: #C4560A; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 999px; margin-bottom: 18px;">OPERATIONS</span>
+      <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 42px); color: #12284B; margin: 0 0 18px; letter-spacing: -0.02em; line-height: 1.2; text-wrap: pretty;">The true cost of a mistyped purchase order (it isn't the retyping)</h1>
+      <div style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 32px;">
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: rgba(27,77,177,0.1); color: #1B4DB1; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">ER</span>
+        <span style="font-size: 14px; color: #7A8AA3; text-align: left;"><b style="color: #12284B;">Elena Ruiz</b>, Co-founder & CEO<br>Jul 14, 2026 · 8 min read</span>
+      </div>
+    </div>
+    <div style="height: clamp(240px, 34vw, 420px); position: relative; border-radius: 20px; overflow: hidden; background: #F0F4FB; margin-bottom: 44px;">
+      <image-slot id="post-hero" shape="rect" placeholder="Hero image — order desk with paper POs and a monitor" style="position: absolute; inset: 0;"></image-slot>
+    </div>
+
+    <div style="display: flex; gap: 56px; align-items: flex-start;">
+      <!-- TOC -->
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="width: 220px; flex-shrink: 0; position: sticky; top: 100px; border-left: 3px solid #E8ECF3; padding-left: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A3B0C6;">In this article</span>
+          <a href="#s1" style="font-size: 13.5px; color: #52627C; font-weight: 500; line-height: 1.4;" style-hover="color: #1B4DB1;">Eleven minutes, €340</a>
+          <a href="#s2" style="font-size: 13.5px; color: #52627C; font-weight: 500; line-height: 1.4;" style-hover="color: #1B4DB1;">Where the money actually goes</a>
+          <a href="#s3" style="font-size: 13.5px; color: #52627C; font-weight: 500; line-height: 1.4;" style-hover="color: #1B4DB1;">The error types that repeat</a>
+          <a href="#s4" style="font-size: 13.5px; color: #52627C; font-weight: 500; line-height: 1.4;" style-hover="color: #1B4DB1;">What to do about it</a>
+        </nav>
+      </sc-if>
+      <!-- Body -->
+      <div style="flex: 1; max-width: 720px; margin: 0 auto; font-size: 16.5px; line-height: 1.75; color: #33415C;">
+        <p style="margin: 0 0 24px; font-size: 18.5px; color: #12284B; line-height: 1.65;">We pulled 1,200 order-entry errors from three distributors' ERP histories — every credit memo, return, and correction traceable to a mistyped PO. The typing was never the expensive part.</p>
+        <h2 id="s1" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 36px 0 14px; scroll-margin-top: 100px;">Eleven minutes, €340</h2>
+        <p style="margin: 0 0 22px;">The average manual PO takes about four minutes to enter. When a line goes in wrong — wrong SKU, wrong quantity, wrong unit — fixing it takes eleven more. But the correction time is a rounding error next to what follows: the wrong pallet gets picked, shipped, refused, returned, restocked, and credited. Across our sample, a single mistyped line averaged <b>€340 in downstream cost</b>.</p>
+        <div style="background: #F7F9FC; border-radius: 14px; padding: 24px 28px; margin: 0 0 22px; border-left: 4px solid #16A085;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #12284B; margin-bottom: 6px;">Sample data disclaimer</div>
+          <div style="font-size: 14.5px; color: #52627C;">Figures in this article are illustrative placeholders — replace with your published research before launch.</div>
+        </div>
+        <h2 id="s2" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 36px 0 14px; scroll-margin-top: 100px;">Where the money actually goes</h2>
+        <p style="margin: 0 0 18px;">Break the €340 down and the shape is consistent across all three companies:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin: 0 0 22px;">
+          <sc-for list="{{ costBars }}" as="cb" hint-placeholder-count="5">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px;"><span style="font-weight: 600; color: #12284B;">{{ cb.label }}</span><span style="color: #7A8AA3;">{{ cb.amount }}</span></div>
+              <div style="height: 10px; background: #F0F3F8; border-radius: 999px;"><div style="height: 10px; width: {{ cb.w }}; background: {{ cb.color }}; border-radius: 999px;"></div></div>
+            </div>
+          </sc-for>
+        </div>
+        <h2 id="s3" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 36px 0 14px; scroll-margin-top: 100px;">The error types that repeat</h2>
+        <p style="margin: 0 0 22px;">Nearly two-thirds of errors came from just two patterns: customer part numbers translated to the wrong internal SKU, and unit confusion (pieces vs. boxes vs. pallets). Both are exactly the kind of translation work humans do worst at 4:45pm on a Friday — and pattern-matching software does best.</p>
+        <!-- Inline CTA -->
+        <div style="background: #12284B; border-radius: 18px; position: relative; overflow: hidden; padding: 30px 32px; margin: 34px 0;">
+          <div style="position: absolute; right: -60px; top: -50px; width: 190px; height: 190px; background: #16A085; opacity: 0.8; border-radius: 55% 45% 48% 52% / 50% 55% 45% 50%;"></div>
+          <div style="position: relative; max-width: 400px;">
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #ffffff; margin-bottom: 8px;">What's your error rate costing?</div>
+            <div style="font-size: 14px; color: #B8C6DE; margin-bottom: 18px;">Run three of your own POs through OrderFlow and compare.</div>
+            <a href="Contact.dc.html" style="display: inline-block; border: 2px solid #F5731E; color: #F5731E; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 24px; border-radius: 999px; transition: all 0.2s ease;" style-hover="background: #F5731E; color: #ffffff;">Book a demo</a>
+          </div>
+        </div>
+        <h2 id="s4" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #12284B; margin: 36px 0 14px; scroll-margin-top: 100px;">What to do about it</h2>
+        <p style="margin: 0 0 22px;">You can't proofread your way out — the same studies that produced these numbers all had double-check policies. The fix is structural: stop translating orders by hand. Validate every line against the catalog and the customer's pricing before a human ever sees it, and reserve people for the orders that genuinely need judgment.</p>
+        <p style="margin: 0 0 48px;">That's the whole thesis behind OrderFlow — but even if you build it yourself, measure the €340, not the eleven minutes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related -->
+  <div style="max-width: 1060px; margin: 0 auto; border-top: 1px solid #EEF1F6; padding: 44px 0 clamp(56px, 7vw, 80px);">
+    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #12284B; margin: 0 0 24px;">Keep reading</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+      <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+        <a href="Blog.dc.html" style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 14px; padding: 22px; color: inherit; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(18,40,75,0.05); transition: all 0.25s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 32px rgba(18,40,75,0.11); color: inherit;">
+          <span style="align-self: flex-start; background: {{ r.chipBg }}; color: {{ r.chipColor }}; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; padding: 4px 11px; border-radius: 999px;">{{ r.category }}</span>
+          <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #12284B; line-height: 1.35;">{{ r.title }}</span>
+          <span style="font-size: 12.5px; color: #7A8AA3;">{{ r.meta }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</article>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { viewportW: (typeof window !== 'undefined' ? window.innerWidth : 1440) };
+  componentDidMount() {
+    this._onResize = () => this.setState({ viewportW: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._onResize); }
+  renderVals() {
+    return {
+      isDesktop: this.state.viewportW > 1000,
+      costBars: [
+        { label: 'Return freight & handling', amount: '€ 128', w: '92%', color: '#1B4DB1' },
+        { label: 'Warehouse re-pick & restock', amount: '€ 86', w: '62%', color: '#16A085' },
+        { label: 'Credit memo processing', amount: '€ 54', w: '39%', color: '#F5731E' },
+        { label: 'Customer service time', amount: '€ 47', w: '34%', color: '#1B4DB1' },
+        { label: 'Correction & re-entry', amount: '€ 25', w: '18%', color: '#7A8AA3' }
+      ],
+      related: [
+        { category: 'AI & EXTRACTION', chipBg: 'rgba(22,160,133,0.1)', chipColor: '#0E7D68', title: 'Why "95% accuracy" means nothing without a confidence score', meta: 'Tomás Almeida · Jul 8' },
+        { category: 'OPERATIONS', chipBg: 'rgba(245,115,30,0.1)', chipColor: '#C4560A', title: 'The 7am order rush: staffing an order desk without burning out', meta: 'Elena Ruiz · Jun 30' },
+        { category: 'ERP', chipBg: 'rgba(27,77,177,0.08)', chipColor: '#1B4DB1', title: 'Draft orders vs. direct posting: where automation should stop', meta: 'Priya Nair · Jun 22' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

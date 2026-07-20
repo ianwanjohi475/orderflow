@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+</helmet>
+<div data-screen-label="Dashboard" style="display: flex; min-height: 100vh;">
+  <div style="position: sticky; top: 0; height: 100vh; flex-shrink: 0;">
+    <dc-import name="AppSidebar" active="Dashboard" hint-size="216px,100vh"></dc-import>
+  </div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <div style="position: sticky; top: 0; z-index: 50;">
+      <dc-import name="AppTopbar" hint-size="100%,60px"></dc-import>
+    </div>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div>
+          <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #12284B; margin: 0;">Good morning, Marta</h1>
+          <div style="font-size: 13px; color: #7A8AA3; margin-top: 3px;">Sunday, July 19 · 214 orders received so far today</div>
+        </div>
+        <span style="flex: 1;"></span>
+        <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #E8ECF3; border-radius: 999px; padding: 9px 18px; font-size: 13.5px; font-weight: 600; color: #33415C; cursor: pointer;" style-hover="border-color: #1B4DB1; color: #1B4DB1;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Last 7 days
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="5">
+          <div style="background: #ffffff; border-radius: 14px; border-top: 3px solid {{ st.color }}; box-shadow: 0 6px 18px rgba(18,40,75,0.06); padding: 18px;">
+            <div style="font-size: 12.5px; color: #7A8AA3; font-weight: 600;">{{ st.label }}</div>
+            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px; color: #12284B; margin-top: 6px;">{{ st.value }}</div>
+            <div style="font-size: 12px; font-weight: 700; color: {{ st.deltaColor }}; margin-top: 4px;">{{ st.delta }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Charts row -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+        <!-- Line chart: orders per day -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); padding: 20px; grid-column: span 1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Orders per day</span>
+            <div style="display: flex; gap: 14px; font-size: 12px; color: #7A8AA3;">
+              <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 9px; height: 9px; border-radius: 3px; background: #1B4DB1;"></span>Auto-posted</span>
+              <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 9px; height: 9px; border-radius: 3px; background: #F5A623;"></span>Manual review</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 12px; height: 150px;">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+              <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%;">
+                <div style="height: {{ d.manualH }}; background: #F5A623; border-radius: 4px 4px 0 0; opacity: 0.9;"></div>
+                <div style="height: {{ d.autoH }}; background: #1B4DB1; border-radius: 0 0 4px 4px;"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 8px; font-size: 11px; color: #A3B0C6;">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><span style="flex: 1; text-align: center;">{{ d.label }}</span></sc-for>
+          </div>
+        </div>
+        <!-- Donut: channels -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); padding: 20px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B; margin-bottom: 16px;">Orders by channel</div>
+          <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+            <div style="position: relative; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(#1B4DB1 0 52%, #16A085 52% 76%, #F5731E 76% 91%, #12284B 91% 100%); flex-shrink: 0;">
+              <div style="position: absolute; inset: 32px; background: #ffffff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #12284B;">1,412</span>
+                <span style="font-size: 11px; color: #7A8AA3;">this week</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13px;">
+              <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #1B4DB1;"></span>Email · 52%</span>
+              <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #16A085;"></span>PDF attachment · 24%</span>
+              <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #F5731E;"></span>Excel · 15%</span>
+              <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #12284B;"></span>WhatsApp · 9%</span>
+            </div>
+          </div>
+        </div>
+        <!-- Top customers bars -->
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); padding: 20px;">
+          <div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B; margin-bottom: 16px;">Top customers this week</div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ topCustomers }}" as="tc" hint-placeholder-count="5">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px;"><span style="font-weight: 600; color: #33415C;">{{ tc.name }}</span><span style="color: #7A8AA3;">{{ tc.count }}</span></div>
+                <div style="height: 8px; background: #F0F3F8; border-radius: 999px;"><div style="height: 8px; width: {{ tc.w }}; background: {{ tc.color }}; border-radius: 999px;"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- Needs attention + activity -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px;">
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); overflow: hidden;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #F0F3F8;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Needs attention</span>
+            <a href="App — Exception Inbox.dc.html" style="font-size: 13px; font-weight: 600;">Open exception inbox →</a>
+          </div>
+          <sc-for list="{{ attention }}" as="at" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid #F0F3F8;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ at.dot }}; flex-shrink: 0;"></span>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-weight: 600; font-size: 13.5px; color: #12284B;">{{ at.order }} · {{ at.customer }}</div>
+                <div style="font-size: 12.5px; color: #7A8AA3;">{{ at.reason }}</div>
+              </div>
+              <span style="font-size: 12px; color: #A3B0C6; white-space: nowrap;">{{ at.age }}</span>
+              <a href="App — Order Review.dc.html" style="border: 1.5px solid #E3E8F0; color: #1B4DB1; font-weight: 600; font-size: 12.5px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; transition: all 0.15s ease;" style-hover="border-color: #1B4DB1; background: #F0F4FB; color: #1B4DB1;">Review</a>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 6px 18px rgba(18,40,75,0.06); overflow: hidden;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #F0F3F8; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14.5px; color: #12284B;">Recent activity</div>
+          <sc-for list="{{ activity }}" as="ac" hint-placeholder-count="6">
+            <div style="display: flex; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #F0F3F8;">
+              <span style="width: 26px; height: 26px; border-radius: 50%; background: {{ ac.bg }}; color: {{ ac.color }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">{{ ac.mark }}</span>
+              <div style="flex: 1; font-size: 13px; line-height: 1.45; color: #33415C;">{{ ac.text }}</div>
+              <span style="font-size: 11.5px; color: #A3B0C6; white-space: nowrap;">{{ ac.time }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stats: [
+        { label: 'Orders today', value: '214', delta: '+12% vs avg', deltaColor: '#0E7D68', color: '#1B4DB1' },
+        { label: 'Auto-posted', value: '94.8%', delta: '+1.2 pts this week', deltaColor: '#0E7D68', color: '#16A085' },
+        { label: 'In exception queue', value: '7', delta: '3 older than 2h', deltaColor: '#C4560A', color: '#F5731E' },
+        { label: 'Avg processing time', value: '57 s', delta: '−9 s vs last week', deltaColor: '#0E7D68', color: '#1B4DB1' },
+        { label: 'Est. hours saved (July)', value: '213 h', delta: '≈ €5,900 in labor', deltaColor: '#7A8AA3', color: '#16A085' }
+      ],
+      days: [
+        { label: 'Mon', autoH: '58%', manualH: '7%' }, { label: 'Tue', autoH: '76%', manualH: '6%' },
+        { label: 'Wed', autoH: '64%', manualH: '9%' }, { label: 'Thu', autoH: '88%', manualH: '5%' },
+        { label: 'Fri', autoH: '81%', manualH: '8%' }, { label: 'Sat', autoH: '30%', manualH: '3%' },
+        { label: 'Sun', autoH: '38%', manualH: '4%' }
+      ],
+      topCustomers: [
+        { name: 'Bergmann Industrial', count: '96 orders', w: '92%', color: '#1B4DB1' },
+        { name: 'Van Dijk Wholesale', count: '74 orders', w: '71%', color: '#16A085' },
+        { name: 'Costa Building Supply', count: '61 orders', w: '59%', color: '#F5731E' },
+        { name: 'Müller & Sohn KG', count: '48 orders', w: '46%', color: '#1B4DB1' },
+        { name: 'Nordic Fasteners AB', count: '35 orders', w: '34%', color: '#16A085' }
+      ],
+      attention: [
+        { order: 'PO-8842', customer: 'Bergmann Industrial', reason: 'Low-confidence SKU + item out of stock', dot: '#F5A623', age: '38 min' },
+        { order: 'PO-8836', customer: 'Costa Building Supply', reason: 'Price mismatch on 2 lines vs price list C', dot: '#E14B4B', age: '1.2 h' },
+        { order: 'PO-8829', customer: 'New sender (unknown domain)', reason: 'Customer not matched — pick ERP account', dot: '#F5A623', age: '2.4 h' },
+        { order: 'PO-8814', customer: 'Van Dijk Wholesale', reason: 'Possible duplicate of PO-8791', dot: '#E14B4B', age: '3.1 h' }
+      ],
+      activity: [
+        { mark: '✓', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'PO-8848 from Müller & Sohn auto-posted to SAP (SO 4500128851)', time: '2 min' },
+        { mark: '✓', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'PO-8847 (WhatsApp photo) extracted at 98% and auto-posted', time: '9 min' },
+        { mark: 'M', bg: 'rgba(27,77,177,0.1)', color: '#1B4DB1', text: 'Marta approved PO-8838 with corrected SKU — alias saved', time: '24 min' },
+        { mark: '!', bg: 'rgba(245,166,35,0.15)', color: '#B07607', text: 'PO-8842 routed to exception inbox (2 validation flags)', time: '38 min' },
+        { mark: '✓', bg: 'rgba(22,160,133,0.12)', color: '#0E7D68', text: 'Catalog synced from SAP — 4,218 products, 12 price changes', time: '1 h' },
+        { mark: '✗', bg: 'rgba(225,75,75,0.1)', color: '#E14B4B', text: 'PO-8814 flagged as possible duplicate of PO-8791', time: '3 h' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

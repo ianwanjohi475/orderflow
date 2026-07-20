@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #F7F9FC; -webkit-font-smoothing: antialiased; font-size: 14px; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+</helmet>
+<div data-screen-label="Exception Inbox" style="display: flex; min-height: 100vh;">
+  <div style="position: sticky; top: 0; height: 100vh; flex-shrink: 0;">
+    <dc-import name="AppSidebar" active="Exceptions" hint-size="216px,100vh"></dc-import>
+  </div>
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <div style="position: sticky; top: 0; z-index: 50;">
+      <dc-import name="AppTopbar" hint-size="100%,60px"></dc-import>
+    </div>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 18px; flex: 1;">
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div>
+          <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 21px; color: #12284B; margin: 0;">Exception inbox</h1>
+          <div style="font-size: 13px; color: #7A8AA3; margin-top: 3px;">7 open · oldest waiting 3.1 h · avg resolution today 4 min</div>
+        </div>
+        <span style="flex: 1;"></span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+            <button onClick="{{ f.pick }}" style="border: 1.5px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s ease;">{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <button style="border: none; background: #1B4DB1; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; padding: 10px 20px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(27,77,177,0.25);" style-hover="background: #163F94; transform: translateY(-1px);">Assign next to me</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; flex: 1;">
+        <sc-for list="{{ columns }}" as="col" hint-placeholder-count="4">
+          <div style="background: #EFF3F9; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 200px;">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 4px 6px;">
+              <span style="width: 9px; height: 9px; border-radius: 50%; background: {{ col.dot }};"></span>
+              <span style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; color: #12284B;">{{ col.title }}</span>
+              <span style="background: #ffffff; color: #7A8AA3; font-weight: 700; font-size: 11.5px; padding: 2px 9px; border-radius: 999px;">{{ col.count }}</span>
+            </div>
+            <sc-if value="{{ col.isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align: center; padding: 28px 14px; color: #7A8AA3; font-size: 13px; line-height: 1.5;">
+                <div style="position: relative; width: 64px; height: 64px; margin: 0 auto 12px;">
+                  <span style="position: absolute; inset: 0; background: rgba(22,160,133,0.15); border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%;"></span>
+                  <svg style="position: absolute; inset: 18px;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </div>
+                {{ col.emptyText }}
+              </div>
+            </sc-if>
+            <sc-for list="{{ col.cards }}" as="c" hint-placeholder-count="2">
+              <a href="App — Order Review.dc.html" style="background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(18,40,75,0.06); padding: 14px; display: block; color: inherit; transition: all 0.2s ease; border: 1px solid transparent;" style-hover="transform: translateY(-3px); box-shadow: 0 10px 24px rgba(18,40,75,0.12); border-color: #D5DEED; color: inherit;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                  <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13.5px; color: #12284B;">{{ c.order }}</span>
+                  <span style="flex: 1;"></span>
+                  <span style="font-size: 11.5px; color: #A3B0C6;">{{ c.age }}</span>
+                </div>
+                <div style="font-size: 13px; color: #52627C; margin-bottom: 10px;">{{ c.customer }}</div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="background: {{ c.chipBg }}; color: {{ c.chipColor }}; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px;">{{ c.reason }}</span>
+                  <span style="flex: 1;"></span>
+                  <sc-if value="{{ c.assignee }}" hint-placeholder-val="{{ false }}">
+                    <span title="{{ c.assigneeName }}" style="width: 24px; height: 24px; border-radius: 50%; background: {{ c.avatarBg }}; color: #ffffff; font-weight: 700; font-size: 10.5px; display: flex; align-items: center; justify-content: center;">{{ c.assignee }}</span>
+                  </sc-if>
+                </div>
+              </a>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'All' };
+  renderVals() {
+    const chips = {
+      sku: { reason: 'Unknown SKU', chipBg: 'rgba(245,166,35,0.15)', chipColor: '#B07607' },
+      price: { reason: 'Price mismatch', chipBg: 'rgba(225,75,75,0.1)', chipColor: '#E14B4B' },
+      credit: { reason: 'Over credit limit', chipBg: 'rgba(225,75,75,0.1)', chipColor: '#E14B4B' },
+      dup: { reason: 'Duplicate PO', chipBg: 'rgba(27,77,177,0.1)', chipColor: '#1B4DB1' },
+      doc: { reason: 'Unreadable document', chipBg: 'rgba(122,138,163,0.15)', chipColor: '#52627C' }
+    };
+    const mk = (order, customer, kind, age, assignee, assigneeName, avatarBg) =>
+      ({ order, customer, age, ...chips[kind], kind, assignee, assigneeName, avatarBg });
+    const all = {
+      'New': [
+        mk('PO-8842', 'Bergmann Industrial GmbH', 'sku', '38 min', null),
+        mk('PO-8829', 'Unknown sender — schmidt-metall.de', 'doc', '2.4 h', null),
+        mk('PO-8814', 'Van Dijk Wholesale BV', 'dup', '3.1 h', null)
+      ],
+      'In review': [
+        mk('PO-8836', 'Costa Building Supply', 'price', '1.2 h', 'MK', 'Marta K.', '#16A085'),
+        mk('PO-8831', 'Nordic Fasteners AB', 'sku', '1.8 h', 'JT', 'Jonas T.', '#1B4DB1')
+      ],
+      'Waiting on customer': [
+        mk('PO-8802', 'Müller & Sohn KG', 'credit', '6 h', 'MK', 'Marta K.', '#16A085')
+      ],
+      'Resolved': [
+        mk('PO-8811', 'Bergmann Industrial GmbH', 'price', '19 min ago', 'JT', 'Jonas T.', '#1B4DB1'),
+        mk('PO-8798', 'Costa Building Supply', 'sku', '1 h ago', 'MK', 'Marta K.', '#16A085')
+      ]
+    };
+    const filterDefs = ['All', 'Unknown SKU', 'Price mismatch', 'Duplicate PO'];
+    const filters = filterDefs.map(f => {
+      const on = this.state.filter === f;
+      return {
+        label: f, pick: () => this.setState({ filter: f }),
+        border: on ? '#1B4DB1' : '#E3E8F0', bg: on ? 'rgba(27,77,177,0.06)' : '#ffffff',
+        color: on ? '#1B4DB1' : '#52627C'
+      };
+    });
+    const dots = { 'New': '#F5731E', 'In review': '#1B4DB1', 'Waiting on customer': '#F5A623', 'Resolved': '#16A085' };
+    const columns = Object.keys(all).map(title => {
+      const cards = all[title].filter(c => this.state.filter === 'All' || c.reason === this.state.filter);
+      return {
+        title, dot: dots[title], count: cards.length, cards,
+        isEmpty: cards.length === 0,
+        emptyText: title === 'New' ? 'Inbox zero — everything auto-posted today' : 'Nothing here right now'
+      };
+    });
+    return { filters, columns };
+  }
+}
+</script>
+</body>
+</html>

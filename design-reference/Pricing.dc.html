@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+  input[type="range"] { accent-color: #1B4DB1; }
+</style>
+</helmet>
+<dc-import name="SiteHeader" active="Pricing" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="Pricing hero" style="background: linear-gradient(180deg, #FFF8F0 0%, #ffffff 100%); padding: clamp(56px, 7vw, 90px) 24px 40px; text-align: center; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: -120px; top: -60px; width: 300px; height: 300px; background: rgba(27,77,177,0.06); border-radius: 55% 45% 50% 50% / 48% 55% 45% 52%;"></div>
+  <div style="position: absolute; right: -100px; bottom: -140px; width: 320px; height: 320px; background: rgba(22,160,133,0.08); border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;"></div>
+  <div style="max-width: 760px; margin: 0 auto; position: relative;">
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 52px); color: #12284B; margin: 0 0 16px; letter-spacing: -0.02em; line-height: 1.15;">Pay only for orders processed.</h1>
+    <p style="font-size: 18px; color: #52627C; margin: 0; line-height: 1.6;">No seats, no modules, no setup fee. Every plan includes all connectors, the exception inbox, and unlimited users.</p>
+  </div>
+</section>
+
+<section data-screen-label="Cost estimator" style="padding: 24px 24px 56px;">
+  <div style="max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; box-shadow: 0 14px 36px rgba(18,40,75,0.08); padding: 32px;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+      <label for="vol" style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: #12284B;">How many orders per month?</label>
+      <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #1B4DB1;">{{ volumeLabel }}</span>
+    </div>
+    <input id="vol" type="range" min="50" max="5000" step="50" value="{{ volume }}" onChange="{{ setVolume }}" style="width: 100%; height: 34px; cursor: pointer;">
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #A3B0C6; margin-bottom: 20px;"><span>50</span><span>5,000+</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: #F7F9FC; border-radius: 12px; padding: 18px 22px;">
+      <div>
+        <div style="font-size: 13px; color: #7A8AA3;">Estimated monthly cost on <b style="color: #12284B;">{{ tierName }}</b></div>
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 34px; color: #12284B;">{{ estCost }}<span style="font-size: 15px; font-weight: 600; color: #7A8AA3;"> / mo</span></div>
+        <div style="font-size: 12.5px; color: #7A8AA3;">{{ perOrderNote }}</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 13px; color: #7A8AA3;">vs. manual entry (~4 min/order at €28/h)</div>
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #16A085;">{{ savings }} saved / mo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Pricing tiers" style="padding: 0 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch;">
+    <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+      <div style="position: relative; background: #ffffff; border-radius: 16px; border: {{ t.border }}; box-shadow: {{ t.shadow }}; padding: 34px 30px; display: flex; flex-direction: column; gap: 0; transition: all 0.25s ease;" style-hover="transform: translateY(-6px); box-shadow: 0 20px 44px rgba(18,40,75,0.14);">
+        <sc-if value="{{ t.popular }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #F5731E; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; padding: 6px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 14px rgba(245,115,30,0.35);">MOST POPULAR</span>
+        </sc-if>
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #12284B;">{{ t.name }}</div>
+        <div style="font-size: 13.5px; color: #7A8AA3; margin: 4px 0 18px;">{{ t.tagline }}</div>
+        <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px;">
+          <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 40px; color: {{ t.priceColor }};">{{ t.price }}</span>
+          <span style="font-size: 14px; color: #7A8AA3;">{{ t.priceUnit }}</span>
+        </div>
+        <div style="font-size: 13px; color: #7A8AA3; margin-bottom: 22px;">{{ t.volume }}</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1; margin-bottom: 26px;">
+          <sc-for list="{{ t.features }}" as="ft" hint-placeholder-count="5">
+            <div style="display: flex; gap: 9px; align-items: flex-start; font-size: 14px; color: #33415C; line-height: 1.45;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6 9 17l-5-5"></path></svg>
+              {{ ft }}
+            </div>
+          </sc-for>
+        </div>
+        <a href="Contact.dc.html" style="background: {{ t.ctaBg }}; border: {{ t.ctaBorder }}; color: {{ t.ctaColor }}; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; padding: 13px; border-radius: 999px; text-align: center; transition: all 0.2s ease;" style-hover="transform: translateY(-2px); filter: brightness(0.95); color: {{ t.ctaColor }};">{{ t.cta }}</a>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section data-screen-label="Feature comparison" style="padding: 0 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 980px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); color: #12284B; margin: 0 0 28px; text-align: center;">Compare plans</h2>
+    <div style="background: #ffffff; border: 1px solid #E8ECF3; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,40,75,0.06);">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; background: #F7F9FC; padding: 14px 22px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13.5px; color: #12284B;">
+        <span></span><span style="text-align: center;">Starter</span><span style="text-align: center; color: #F5731E;">Growth</span><span style="text-align: center;">Enterprise</span>
+      </div>
+      <sc-for list="{{ compareRows }}" as="row" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 13px 22px; border-top: 1px solid #F0F3F8; font-size: 14px; align-items: center;">
+          <span style="color: #33415C;">{{ row.label }}</span>
+          <span style="text-align: center; color: #52627C;">{{ row.starter }}</span>
+          <span style="text-align: center; color: #52627C; font-weight: 600;">{{ row.growth }}</span>
+          <span style="text-align: center; color: #52627C;">{{ row.enterprise }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Pricing FAQ" style="padding: 0 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 760px; margin: 0 auto;">
+    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); color: #12284B; margin: 0 0 28px; text-align: center;">Billing questions, answered</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+        <div style="background: #ffffff; border: 1px solid {{ q.border }}; border-radius: 14px; box-shadow: 0 4px 14px rgba(18,40,75,0.05); overflow: hidden;">
+          <button onClick="{{ q.toggle }}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: 'Poppins', sans-serif;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: {{ q.plusBg }}; color: {{ q.plusColor }}; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex-shrink: 0; transition: all 0.25s ease; transform: {{ q.plusTransform }};">+</span>
+            <span style="font-weight: 600; font-size: 15.5px; color: #12284B;">{{ q.question }}</span>
+          </button>
+          <div style="max-height: {{ q.panelMax }}; opacity: {{ q.panelOpacity }}; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease;">
+            <p style="margin: 0; padding: 0 20px 18px 62px; font-size: 14.5px; line-height: 1.65; color: #52627C;">{{ q.answer }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<dc-import name="CtaBanner" title="Your first 50 orders are on us." body="Start on Starter, upgrade when volume grows. Cancel any month — your ERP keeps everything." hint-size="100%,420px"></dc-import>
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { volume: 800, openFaq: -1 };
+  renderVals() {
+    const v = this.state.volume;
+    const tier = v <= 300 ? { name: 'Starter', rate: 0.79, base: 0 } : (v <= 2000 ? { name: 'Growth', rate: 0.49, base: 99 } : { name: 'Enterprise', rate: 0.35, base: 499 });
+    const cost = Math.round(tier.base + v * tier.rate);
+    const manualCost = Math.round(v * 4 / 60 * 28);
+    const fmt = n => '\u20ac' + n.toLocaleString('en-US');
+    const faqDefs = [
+      { q: 'What counts as one processed order?', a: 'One incoming purchase order document that OrderFlow extracts and posts (or routes to review). Re-processing after your own edits is free; a 40-line PO counts the same as a 2-line one.' },
+      { q: 'What happens if I go over my plan volume?', a: 'Orders keep flowing — nothing is blocked. Overage is billed at the same per-order rate as your plan, and we suggest an upgrade when overage would cost more than the next tier.' },
+      { q: 'How does the free trial work?', a: 'Your first 50 orders are free on any plan, with full functionality and all connectors. No credit card until you decide to keep posting.' },
+      { q: 'Can I cancel anytime?', a: 'Yes — plans are month to month. When you cancel, every order already posted stays in your ERP; there is nothing to migrate out.' },
+      { q: 'Where is my order data stored?', a: 'EU data centers (Frankfurt), encrypted at rest and in transit. Original documents are retained 24 months for audit, or less if you configure a shorter window. SOC 2 Type II report available on request.' }
+    ];
+    const faqs = faqDefs.map((d, i) => {
+      const open = this.state.openFaq === i;
+      return {
+        question: d.q, answer: d.a,
+        toggle: () => this.setState({ openFaq: open ? -1 : i }),
+        border: open ? '#1B4DB1' : '#E8ECF3',
+        plusBg: open ? '#1B4DB1' : '#F0F4FB', plusColor: open ? '#ffffff' : '#1B4DB1',
+        plusTransform: open ? 'rotate(45deg)' : 'rotate(0deg)',
+        panelMax: open ? '260px' : '0px', panelOpacity: open ? 1 : 0
+      };
+    });
+    return {
+      volume: v,
+      setVolume: (e) => this.setState({ volume: Number(e.target.value) }),
+      volumeLabel: v.toLocaleString('en-US') + (v >= 5000 ? '+' : '') + ' orders',
+      tierName: tier.name,
+      estCost: fmt(cost),
+      perOrderNote: fmt(tier.base) + ' base + ' + '\u20ac' + tier.rate.toFixed(2) + ' per order',
+      savings: fmt(Math.max(0, manualCost - cost)),
+      faqs,
+      tiers: [
+        { name: 'Starter', tagline: 'For teams testing the waters', price: '\u20ac0.79', priceUnit: 'per order', volume: 'Up to 300 orders / month \u00b7 no base fee', popular: false,
+          border: '1px solid #E8ECF3', shadow: '0 8px 24px rgba(18,40,75,0.06)', priceColor: '#12284B',
+          ctaBg: '#ffffff', ctaBorder: '2px solid #1B4DB1', ctaColor: '#1B4DB1', cta: 'Start free trial',
+          features: ['Email + PDF + Excel intake', '1 ERP connector', 'Exception inbox', 'Unlimited users', 'Email support'] },
+        { name: 'Growth', tagline: 'For busy order desks', price: '\u20ac0.49', priceUnit: 'per order + \u20ac99/mo', volume: 'Up to 2,000 orders / month', popular: true,
+          border: '2px solid #F5731E', shadow: '0 16px 40px rgba(245,115,30,0.15)', priceColor: '#1B4DB1',
+          ctaBg: '#1B4DB1', ctaBorder: '2px solid #1B4DB1', ctaColor: '#ffffff', cta: 'Start free trial',
+          features: ['Everything in Starter', 'WhatsApp intake', 'Up to 3 ERP connectors', 'Pricing rules engine', 'Duplicate PO detection', 'Priority chat support'] },
+        { name: 'Enterprise', tagline: 'For multi-site operations', price: 'Custom', priceUnit: 'volume pricing', volume: '2,000+ orders / month', popular: false,
+          border: '1px solid #E8ECF3', shadow: '0 8px 24px rgba(18,40,75,0.06)', priceColor: '#12284B',
+          ctaBg: '#12284B', ctaBorder: '2px solid #12284B', ctaColor: '#ffffff', cta: 'Talk to sales',
+          features: ['Everything in Growth', 'Dedicated custom connectors', 'SSO / SAML + audit log export', '99.9% uptime SLA', 'Named success manager'] }
+      ],
+      compareRows: [
+        { label: 'Orders included / month', starter: '300', growth: '2,000', enterprise: 'Custom' },
+        { label: 'Email, PDF & Excel intake', starter: '\u2713', growth: '\u2713', enterprise: '\u2713' },
+        { label: 'WhatsApp intake', starter: '\u2014', growth: '\u2713', enterprise: '\u2713' },
+        { label: 'ERP connectors', starter: '1', growth: '3', enterprise: 'Unlimited + custom' },
+        { label: 'Pricing rules engine', starter: '\u2014', growth: '\u2713', enterprise: '\u2713' },
+        { label: 'Duplicate PO detection', starter: '\u2014', growth: '\u2713', enterprise: '\u2713' },
+        { label: 'SSO / SAML', starter: '\u2014', growth: '\u2014', enterprise: '\u2713' },
+        { label: 'Uptime SLA', starter: '\u2014', growth: '\u2014', enterprise: '99.9%' },
+        { label: 'Support', starter: 'Email', growth: 'Priority chat', enterprise: 'Named manager' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

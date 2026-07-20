@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'DM Sans', sans-serif; color: #33415C; background: #ffffff; -webkit-font-smoothing: antialiased; }
+  a { color: #1B4DB1; text-decoration: none; }
+  a:hover { color: #16A085; }
+</style>
+</helmet>
+<dc-import name="SiteHeader" hint-size="100%,76px"></dc-import>
+
+<section data-screen-label="Legal" style="padding: clamp(48px, 6vw, 72px) 24px clamp(56px, 7vw, 90px);">
+  <div style="max-width: 760px; margin: 0 auto;">
+    <div style="display: flex; gap: 10px; margin-bottom: 36px;">
+      <button onClick="{{ showTerms }}" style="border: 1.5px solid {{ termsBorder }}; background: {{ termsBg }}; color: {{ termsColor }}; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 24px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;">Terms of Use</button>
+      <button onClick="{{ showPrivacy }}" style="border: 1.5px solid {{ privacyBorder }}; background: {{ privacyBg }}; color: {{ privacyColor }}; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 24px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;">Privacy Policy</button>
+    </div>
+    <div style="background: #FFF1E6; border: 1px dashed #F5731E; border-radius: 12px; padding: 14px 18px; font-size: 13.5px; color: #C4560A; font-weight: 600; margin-bottom: 32px;">Template layout with placeholder text — have your counsel provide the real terms before launch.</div>
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); color: #12284B; margin: 0 0 6px; letter-spacing: -0.01em;">{{ docTitle }}</h1>
+    <div style="font-size: 13.5px; color: #7A8AA3; margin-bottom: 36px;">Last updated: July 1, 2026</div>
+    <sc-for list="{{ docSections }}" as="ds" hint-placeholder-count="6">
+      <div style="margin-bottom: 30px;">
+        <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #12284B; margin: 0 0 10px;">{{ ds.n }}. {{ ds.title }}</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #52627C;">{{ ds.body }}</p>
+      </div>
+    </sc-for>
+    <div style="border-top: 1px solid #EEF1F6; padding-top: 24px; font-size: 14px; color: #7A8AA3;">Questions about this document? Contact <a href="#" style="font-weight: 700;">legal@orderflow.io</a>.</div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { doc: 'terms' };
+  renderVals() {
+    const isTerms = this.state.doc === 'terms';
+    const terms = [
+      { title: 'Acceptance of terms', body: 'By creating an OrderFlow account or accessing the service, you agree to these Terms of Use on behalf of the company you represent. [Placeholder — replace with counsel-approved language.]' },
+      { title: 'The service', body: 'OrderFlow processes incoming purchase order documents and creates draft records in your connected business systems. You remain responsible for reviewing and approving orders in accordance with your own policies. [Placeholder.]' },
+      { title: 'Your data', body: 'You retain all rights to documents and data you submit. You grant OrderFlow a limited license to process that data solely to provide the service. [Placeholder.]' },
+      { title: 'Fees and billing', body: 'Fees are charged per processed order according to your selected plan. Usage above plan volume is billed at the plan\u2019s per-order rate. [Placeholder.]' },
+      { title: 'Availability and support', body: 'Service level commitments, if any, are set out in your order form. Scheduled maintenance is announced in advance. [Placeholder.]' },
+      { title: 'Limitation of liability', body: 'To the maximum extent permitted by law, OrderFlow\u2019s aggregate liability is limited to fees paid in the twelve months preceding the claim. [Placeholder.]' },
+      { title: 'Termination', body: 'Either party may terminate at the end of a billing month. Upon termination, posted orders remain in your ERP; document archives are available for 90 days. [Placeholder.]' }
+    ];
+    const privacy = [
+      { title: 'What we collect', body: 'Account details (name, work email), order documents you or your customers submit, and ERP records needed for validation (products, prices, customers). [Placeholder — replace with counsel-approved language.]' },
+      { title: 'How we use it', body: 'Solely to extract, validate, and post orders on your behalf, and to show you analytics about your own processing. We do not sell data or use your documents to train models shared with other customers. [Placeholder.]' },
+      { title: 'Where it lives', body: 'Data is stored encrypted at rest in EU data centers (Frankfurt) and encrypted in transit. [Placeholder.]' },
+      { title: 'Retention', body: 'Original documents are retained 24 months by default; you may configure a shorter window. Account data is deleted within 30 days of a verified deletion request. [Placeholder.]' },
+      { title: 'Subprocessors', body: 'A current list of subprocessors (hosting, email delivery, OCR) is available on request and updated with 30 days\u2019 notice. [Placeholder.]' },
+      { title: 'Your rights', body: 'GDPR access, rectification, erasure, and portability requests can be sent to privacy@orderflow.io and are answered within 30 days. [Placeholder.]' }
+    ];
+    const active = { border: '#1B4DB1', bg: 'rgba(27,77,177,0.06)', color: '#1B4DB1' };
+    const idle = { border: '#E3E8F0', bg: '#ffffff', color: '#52627C' };
+    return {
+      docTitle: isTerms ? 'Terms of Use' : 'Privacy Policy',
+      docSections: (isTerms ? terms : privacy).map((s, i) => ({ ...s, n: i + 1 })),
+      showTerms: () => this.setState({ doc: 'terms' }),
+      showPrivacy: () => this.setState({ doc: 'privacy' }),
+      termsBorder: (isTerms ? active : idle).border, termsBg: (isTerms ? active : idle).bg, termsColor: (isTerms ? active : idle).color,
+      privacyBorder: (!isTerms ? active : idle).border, privacyBg: (!isTerms ? active : idle).bg, privacyColor: (!isTerms ? active : idle).color
+    };
+  }
+}
+</script>
+</body>
+</html>
