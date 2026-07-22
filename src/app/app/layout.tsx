@@ -3,7 +3,7 @@ import { AppShell } from "@/components/app/app-shell";
 import { auth } from "@/lib/auth";
 
 export const metadata = {
-  title: { default: "Dashboard", template: "%s · OrderFlow" },
+  title: { default: "Dashboard", template: "%s · PayChase" },
 };
 
 export default async function AppLayout({

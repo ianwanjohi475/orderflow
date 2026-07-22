@@ -8,7 +8,7 @@ const FEATURE_CARDS = [
   {
     color: "#F5731E",
     title: "Reads any format",
-    desc: "Email bodies, scanned PDFs, Excel sheets, even WhatsApp photos of a handwritten order — OrderFlow extracts every line item, quantity, and delivery date.",
+    desc: "Email bodies, scanned PDFs, Excel sheets, even WhatsApp photos of a handwritten order — PayChase extracts every line item, quantity, and delivery date.",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -79,7 +79,7 @@ const STEPS = [
     color: "#1B4DB1",
     blobBg: "rgba(27,77,177,0.1)",
     title: "An order arrives",
-    desc: "A customer emails a PO, attaches a PDF, or snaps a photo on WhatsApp. OrderFlow picks it up instantly.",
+    desc: "A customer emails a PO, attaches a PDF, or snaps a photo on WhatsApp. PayChase picks it up instantly.",
     icon: (
       <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -147,10 +147,10 @@ const TESTIMONIALS = [
 ];
 
 const DEMO_SHOTS = [
-  { screen: "orderflow.io / dashboard", label: "Live dashboard", color: "#1B4DB1", offset: 0 },
-  { screen: "orderflow.io / review", label: "Order review", color: "#16A085", offset: 28 },
-  { screen: "orderflow.io / exceptions", label: "Exception inbox", color: "#F5731E", offset: 8 },
-  { screen: "orderflow.io / analytics", label: "Analytics", color: "#12284B", offset: 36 },
+  { screen: "paychase.io / dashboard", label: "Live dashboard", color: "#1B4DB1", offset: 0 },
+  { screen: "paychase.io / review", label: "Order review", color: "#16A085", offset: 28 },
+  { screen: "paychase.io / exceptions", label: "Exception inbox", color: "#F5731E", offset: 8 },
+  { screen: "paychase.io / analytics", label: "Analytics", color: "#12284B", offset: 36 },
 ];
 
 function DashboardMockup() {
@@ -176,7 +176,7 @@ function DashboardMockup() {
         <span className="h-[11px] w-[11px] rounded-full bg-[#FEBC2E]" />
         <span className="h-[11px] w-[11px] rounded-full bg-[#28C840]" />
         <span className="ml-3 flex-1 rounded-full border border-line-input bg-white px-3.5 py-[5px] text-xs text-muted">
-          app.orderflow.io/dashboard
+          app.paychase.io/dashboard
         </span>
       </div>
       <div className="flex min-h-[320px]">
@@ -258,23 +258,21 @@ export default function HomePage() {
           <div className="min-w-[300px] flex-[1_1_420px]">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-teal/10 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.04em] text-teal-dark">
               <span className="h-2 w-2 rounded-full bg-teal" />
-              AI order entry for distributors
+              Accounts receivable automation for SMEs
             </div>
             <h1 className="mb-5 font-display text-[clamp(34px,4.6vw,56px)] font-bold leading-[1.12] tracking-[-0.02em] text-navy [text-wrap:pretty]">
-              Turn any purchase order into an ERP entry.{" "}
-              <span className="text-brand">Automatically.</span>
+              Get paid <span className="text-brand">what you&apos;re owed.</span>
             </h1>
             <p className="mb-8 max-w-[480px] text-[clamp(16px,1.4vw,19px)] leading-relaxed text-slate2 [text-wrap:pretty]">
-              OrderFlow reads POs from email, PDF, Excel, and WhatsApp, then
-              enters them into your ERP in under a minute — no retyping, no
-              missed lines.
+              PayChase politely chases your overdue invoices — in your name,
+              with your approval — and you only pay from what we recover.
             </p>
             <div className="flex flex-wrap gap-3.5">
               <Link
                 href="/contact"
                 className="rounded-full bg-brand px-8 py-[15px] font-display text-base font-semibold text-white shadow-btnLg transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-btnHoverLg"
               >
-                Start free trial
+                Start recovering free
               </Link>
               <a
                 href="#how"
@@ -285,7 +283,7 @@ export default function HomePage() {
             </div>
             <div className="mt-7 flex items-center gap-2.5 text-sm text-muted">
               <Check size={16} />
-              No credit card. Connected to your ERP in one afternoon.
+              No upfront cost. Every reminder needs your approval.
             </div>
           </div>
           <div className="relative min-h-[460px] min-w-[300px] flex-[1_1_380px]">
@@ -354,7 +352,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-site">
           <h2 className="mb-3 font-display text-[clamp(28px,3.2vw,40px)] font-bold tracking-[-0.01em] text-navy [text-wrap:pretty]">
-            Features that make OrderFlow different
+            Features that make PayChase different
           </h2>
           <p className="mb-12 max-w-[560px] text-[17px] leading-relaxed text-slate2">
             Built for order desks that handle hundreds of POs a week — in every
@@ -458,7 +456,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-site">
           <div className="mb-3 flex flex-wrap items-baseline gap-3.5">
             <h2 className="font-display text-[clamp(28px,3.2vw,40px)] font-bold tracking-[-0.01em] text-navy">
-              Order desks run faster on OrderFlow
+              Order desks run faster on PayChase
             </h2>
             <span className="rounded-full border border-dashed border-orange bg-creamdeep px-3 py-[5px] text-xs font-bold tracking-[0.05em] text-orange-dark">
               SAMPLE CONTENT — replace before launch

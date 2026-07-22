@@ -6,7 +6,7 @@ import { ImageSlot } from "@/components/marketing/image-slot";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "We kill manual order entry. OrderFlow exists to end the millions of hours a week spent copying purchase order data that already exists.",
+    "We kill manual order entry. PayChase exists to end the millions of hours a week spent copying purchase order data that already exists.",
 };
 
 const TEAM = [
@@ -37,7 +37,7 @@ const VALUES = [
   {
     color: "#1B4DB1",
     title: "The ERP is the truth",
-    body: "We never keep a second copy of your business. Prices, stock, and customers live in your ERP; OrderFlow reads them fresh and writes back through the front door.",
+    body: "We never keep a second copy of your business. Prices, stock, and customers live in your ERP; PayChase reads them fresh and writes back through the front door.",
   },
   {
     color: "#16A085",
@@ -78,7 +78,7 @@ export default function AboutPage() {
             Somewhere right now, a skilled person is retyping a PDF into SAP,
             line by line. Multiply that by every distributor on earth and
             it&apos;s millions of hours a week spent copying data that already
-            exists. We started OrderFlow to end exactly that — nothing more,
+            exists. We started PayChase to end exactly that — nothing more,
             nothing less.
           </p>
         </div>

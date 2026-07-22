@@ -16,11 +16,11 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "OrderFlow — AI order entry for distributors",
-    template: "%s · OrderFlow",
+    default: "PayChase — Get paid what you're owed",
+    template: "%s · PayChase",
   },
   description:
-    "OrderFlow reads purchase orders from email, PDF, Excel, and WhatsApp, then enters them into your ERP in under a minute — no retyping, no missed lines.",
+    "PayChase politely chases your overdue invoices — in your name, with your approval — and you only pay from what we recover. Accounts receivable automation for SMEs.",
 };
 
 export default function RootLayout({

@@ -58,7 +58,7 @@ export function BlobLogo({
         className="font-display font-bold text-navy"
         style={{ fontSize: textSize }}
       >
-        OrderFlow
+        PayChase
       </span>
     </Link>
   );

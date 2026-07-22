@@ -1,6 +1,7 @@
-// OrderFlow database schema.
+// PayChase database schema.
 // SQLite locally for zero-setup; swap the datasource provider to
 // "postgresql" for production — the schema is written to stay compatible.
+// SQLite has no native enums, so enum-like fields are documented Strings.
 
 generator client {
   provider = "prisma-client-js"
@@ -11,7 +12,28 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ---------- Auth ----------
+// ---------- Auth & tenancy ----------
+
+// The business using PayChase.
+model Client {
+  id             String   @id @default(cuid())
+  name           String
+  industry       String?
+  // Payment details shown inside reminders (bank, reference format, pay link).
+  paymentDetails String?
+  currency       String   @default("EUR")
+  // Pricing: "success_fee" (percent of recoveries) or "flat" monthly plan.
+  plan           String   @default("success_fee")
+  feePercent     Float    @default(4)
+  // Default AI drafting tone: friendly | professional | firm
+  defaultTone    String   @default("professional")
+  createdAt      DateTime @default(now())
+
+  users      User[]
+  debtors    Debtor[]
+  invoices   Invoice[]
+  activities ActivityLog[]
+}
 
 model User {
   id           String    @id @default(cuid())
@@ -20,9 +42,150 @@ model User {
   company      String?
   passwordHash String?
   image        String?
-  role         String    @default("Reviewer")
+  role         String    @default("Owner")
   onboardedAt  DateTime?
   createdAt    DateTime  @default(now())
+
+  clientId String?
+  client   Client? @relation(fields: [clientId], references: [id])
+}
+
+// ---------- Receivables domain ----------
+
+// The client's customer who owes money.
+model Debtor {
+  id               String  @id @default(cuid())
+  clientId         String
+  client           Client  @relation(fields: [clientId], references: [id])
+  name             String
+  company          String
+  phone            String?
+  email            String?
+  whatsapp         String?
+  notes            String?
+  doNotChase       Boolean @default(false)
+  // whatsapp | email | sms
+  preferredChannel String  @default("email")
+  // Payment behavior score 0-100, derived from history.
+  behaviorScore    Int     @default(50)
+
+  invoices Invoice[]
+
+  @@index([clientId])
+}
+
+model Invoice {
+  id       String @id @default(cuid())
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+  debtorId String
+  debtor   Debtor @relation(fields: [debtorId], references: [id])
+
+  number    String
+  amount    Float
+  currency  String   @default("EUR")
+  issueDate DateTime
+  dueDate   DateTime
+  // pending | overdue | promised | partially_paid | paid | disputed | written_off
+  status    String   @default("pending")
+  pdfUrl    String?
+  paidAmount Float   @default(0)
+  paidDate  DateTime?
+
+  ladder     Ladder?
+  messages   Message[]
+  promises   PromiseToPay[]
+  recoveries Recovery[]
+
+  @@unique([clientId, number])
+  @@index([debtorId])
+  @@index([status])
+  @@index([dueDate])
+}
+
+// The escalation ladder attached to an overdue invoice.
+model Ladder {
+  id        String  @id @default(cuid())
+  invoiceId String  @unique
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+
+  // Step index into the ladder template (0 = Day-1 nudge, 1 = Day-7 email,
+  // 2 = Day-14 follow-up + call task, 3 = Day-30 final notice).
+  currentStep  Int      @default(0)
+  // active | paused | stopped | completed
+  state        String   @default("active")
+  // friendly | professional | firm — overrides the client default.
+  tone         String?
+  nextActionAt DateTime?
+
+  @@index([state])
+  @@index([nextActionAt])
+}
+
+model Message {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+
+  step      Int
+  // whatsapp | email | sms
+  channel   String
+  subject   String?
+  draftBody String
+  // draft | pending_approval | approved | sent | delivered | replied
+  status    String   @default("draft")
+  sentAt    DateTime?
+  approvedBy String?
+  // Reply content when the debtor answers.
+  replyBody String?
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+  @@index([status])
+}
+
+model PromiseToPay {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+
+  promisedDate   DateTime
+  promisedAmount Float
+  // null = still pending, true = kept, false = broken
+  kept      Boolean?
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+}
+
+model Recovery {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+
+  amount        Float
+  recoveredDate DateTime
+  feePercent    Float
+  feeAmount     Float
+
+  @@index([recoveredDate])
+}
+
+// Full audit trail: who did what, when.
+model ActivityLog {
+  id       String @id @default(cuid())
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+
+  // User name, "PayChase AI", or "Scheduler".
+  actor      String
+  action     String
+  detail     String?
+  entityType String?
+  entityId   String?
+  createdAt  DateTime @default(now())
+
+  @@index([clientId, createdAt])
 }
 
 // ---------- Marketing site ----------

@@ -9,7 +9,7 @@ const FAQS = [
     body: "Most teams connect their inbox on day one and their ERP within the first week. Auto-posting typically starts in week two, once the catalog sync has run and you’ve approved a handful of orders to confirm the mapping.",
   },
   {
-    title: "Does OrderFlow change anything in my ERP configuration?",
+    title: "Does PayChase change anything in my ERP configuration?",
     body: "No. It uses each ERP’s standard API to create draft sales orders — the same thing a user typing would create. No custom fields, no schema changes, and read-only access until you approve the first post.",
   },
   {
@@ -90,10 +90,10 @@ export function SupportFaq({ query }: { query: string }) {
         <div className="text-sm text-slate2">
           Try a different phrase, or email{" "}
           <a
-            href="mailto:help@orderflow.io"
+            href="mailto:help@paychase.io"
             className="font-bold text-brand hover:text-teal"
           >
-            help@orderflow.io
+            help@paychase.io
           </a>
           .
         </div>
@@ -129,10 +129,10 @@ export function SupportSearchableFaq({
           <div className="mt-9 text-center text-[14.5px] text-slate2">
             Still stuck? Email{" "}
             <a
-              href="mailto:help@orderflow.io"
+              href="mailto:help@paychase.io"
               className="font-bold text-brand hover:text-teal"
             >
-              help@orderflow.io
+              help@paychase.io
             </a>{" "}
             — median first reply is 47 minutes on business days.
           </div>

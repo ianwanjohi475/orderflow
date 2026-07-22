@@ -80,14 +80,14 @@ export default function ContactPage() {
           <div className="flex flex-wrap gap-x-9 gap-y-3.5 rounded-[14px] border border-line bg-white px-[22px] py-[18px] text-sm">
             <span>
               <span className="text-muted">Sales</span> ·{" "}
-              <a href="mailto:sales@orderflow.io" className="font-semibold text-brand hover:text-teal">
-                sales@orderflow.io
+              <a href="mailto:sales@paychase.io" className="font-semibold text-brand hover:text-teal">
+                sales@paychase.io
               </a>
             </span>
             <span>
               <span className="text-muted">Support</span> ·{" "}
-              <a href="mailto:help@orderflow.io" className="font-semibold text-brand hover:text-teal">
-                help@orderflow.io
+              <a href="mailto:help@paychase.io" className="font-semibold text-brand hover:text-teal">
+                help@paychase.io
               </a>
             </span>
             <span>

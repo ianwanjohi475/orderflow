@@ -85,7 +85,7 @@ export const POSTS: BlogPost[] = [
         heading: "What to do about it",
         paragraphs: [
           "You can't proofread your way out — the same studies that produced these numbers all had double-check policies. The fix is structural: stop translating orders by hand. Validate every line against the catalog and the customer's pricing before a human ever sees it, and reserve people for the orders that genuinely need judgment.",
-          "That's the whole thesis behind OrderFlow — but even if you build it yourself, measure the €340, not the eleven minutes.",
+          "That's the whole thesis behind PayChase — but even if you build it yourself, measure the €340, not the eleven minutes.",
         ],
       },
     ],
@@ -206,7 +206,7 @@ export const POSTS: BlogPost[] = [
         id: "s3",
         heading: "The hybrid most desks land on",
         paragraphs: [
-          "Mature OrderFlow desks typically run 70–80% direct-confirmed, with drafts reserved for new customers, unusual quantities, and flagged lines. That split keeps the speed win while preserving the one thing an ERP must never lose: trust in what's inside it.",
+          "Mature PayChase desks typically run 70–80% direct-confirmed, with drafts reserved for new customers, unusual quantities, and flagged lines. That split keeps the speed win while preserving the one thing an ERP must never lose: trust in what's inside it.",
         ],
       },
     ],
@@ -268,7 +268,7 @@ export const POSTS: BlogPost[] = [
         id: "s1",
         heading: "Duplicates across channels",
         paragraphs: [
-          "Customers double-send more than anyone admits: a PO by email, then the same one photographed over WhatsApp 'to be sure'. OrderFlow now fingerprints orders on customer, line items, and references — not just the document — so the second arrival is flagged against 90 days of history, whatever channel it came through.",
+          "Customers double-send more than anyone admits: a PO by email, then the same one photographed over WhatsApp 'to be sure'. PayChase now fingerprints orders on customer, line items, and references — not just the document — so the second arrival is flagged against 90 days of history, whatever channel it came through.",
         ],
       },
       {

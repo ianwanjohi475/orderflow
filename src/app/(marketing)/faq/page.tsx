@@ -5,7 +5,7 @@ import { SupportSearchableFaq } from "@/components/marketing/support-faq";
 export const metadata: Metadata = {
   title: "Support & FAQ",
   description:
-    "Setup guides, connector docs, billing answers, and frequently asked questions about OrderFlow.",
+    "Setup guides, connector docs, billing answers, and frequently asked questions about PayChase.",
 };
 
 function CatIcon({ paths }: { paths: string[] }) {

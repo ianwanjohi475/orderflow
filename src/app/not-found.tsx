@@ -28,11 +28,11 @@ export default function NotFound() {
               </span>
             </div>
             <h1 className="mb-3 font-display text-[clamp(26px,3.2vw,36px)] font-bold tracking-[-0.01em] text-navy">
-              This page slipped through the exception inbox.
+              This page skipped its payment reminder.
             </h1>
             <p className="mb-[30px] text-base leading-relaxed text-slate2">
-              The URL couldn&apos;t be matched against our catalog — and unlike
-              your orders, we have no suggested alternatives.
+              The URL you&apos;re chasing doesn&apos;t exist — and unlike your
+              invoices, there&apos;s nothing here to recover.
             </p>
             <div className="flex flex-wrap justify-center gap-3.5">
               <Link

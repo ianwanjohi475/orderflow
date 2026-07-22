@@ -143,7 +143,7 @@ export default function BlogPostPage({ params }: Props) {
                         What&apos;s your error rate costing?
                       </div>
                       <div className="mb-[18px] text-sm text-navysub">
-                        Run three of your own POs through OrderFlow and compare.
+                        Run three of your own POs through PayChase and compare.
                       </div>
                       <Link
                         href="/contact"

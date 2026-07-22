@@ -19,12 +19,12 @@ export default function AuthLayout({
         >
           <BlobMark size={34} />
           <span className="font-display text-[22px] font-bold text-navy">
-            OrderFlow
+            PayChase
           </span>
         </Link>
         <div className="rounded-[18px] bg-white p-9 shadow-pop">{children}</div>
         <div className="mt-[18px] text-center text-[12.5px] text-faint">
-          Local demo account: demo@orderflow.io · demo1234
+          Local demo account: demo@paychase.io · demo1234
         </div>
       </div>
     </div>

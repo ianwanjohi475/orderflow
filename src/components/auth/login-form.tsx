@@ -78,7 +78,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
         </form>
       </div>
       <div className="mt-5 text-center text-[13.5px] text-muted">
-        New to OrderFlow?{" "}
+        New to PayChase?{" "}
         <Link href="/signup" className="font-bold text-brand hover:text-teal">
           Create an account
         </Link>

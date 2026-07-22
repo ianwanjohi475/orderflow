@@ -6,7 +6,7 @@ import { CATEGORIES, POSTS } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "The order desk blog — operations, AI extraction, and ERP notes from the OrderFlow team.",
+    "The order desk blog — operations, AI extraction, and ERP notes from the PayChase team.",
 };
 
 export default function BlogPage() {

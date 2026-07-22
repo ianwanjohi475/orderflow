@@ -66,7 +66,7 @@ export function SiteFooter() {
           ))}
         </div>
         <p className="text-[13.5px] text-muted">
-          © 2026 OrderFlow, Inc. All rights reserved.
+          © 2026 PayChase, Inc. All rights reserved.
         </p>
       </div>
     </footer>

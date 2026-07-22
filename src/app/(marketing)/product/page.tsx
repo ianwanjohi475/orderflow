@@ -5,7 +5,7 @@ import { CtaBanner } from "@/components/marketing/cta-banner";
 export const metadata: Metadata = {
   title: "Product",
   description:
-    "From messy inbox to posted order — how OrderFlow captures, extracts, matches, validates, reviews, and confirms every purchase order.",
+    "From messy inbox to posted order — how PayChase captures, extracts, matches, validates, reviews, and confirms every purchase order.",
 };
 
 function PipeIcon({ paths }: { paths: string[] }) {
@@ -71,8 +71,8 @@ interface Section {
 const SECTIONS: Section[] = [
   {
     chip: "Capture", chipBg: "rgba(27,77,177,0.08)", chipColor: "#1B4DB1", reverse: false, bg: "#ffffff",
-    title: "Every channel your customers already use", url: "app.orderflow.io/inbox",
-    body: "No portal to push customers into. OrderFlow connects to the mailbox and WhatsApp number where POs already land, and treats a photographed handwritten list the same as a tidy Excel file.",
+    title: "Every channel your customers already use", url: "app.paychase.io/inbox",
+    body: "No portal to push customers into. PayChase connects to the mailbox and WhatsApp number where POs already land, and treats a photographed handwritten list the same as a tidy Excel file.",
     points: ["Gmail, Outlook, and IMAP inbox connectors", "PDF, Excel, CSV, and image attachments", "WhatsApp Business intake with photo OCR"],
     mockTitle: "Incoming — last 20 minutes",
     mockRows: [
@@ -84,7 +84,7 @@ const SECTIONS: Section[] = [
   },
   {
     chip: "Extract", chipBg: "rgba(22,160,133,0.1)", chipColor: "#0E7D68", reverse: true, bg: "#F7F9FC",
-    title: "Line items with a confidence score on every field", url: "app.orderflow.io/review",
+    title: "Line items with a confidence score on every field", url: "app.paychase.io/review",
     body: "The AI reads quantities, units, part numbers, delivery dates, and free-text notes — and tells you exactly how sure it is about each one, so trust is never a guess.",
     points: ["Per-line and per-field confidence scores", "Handles multi-language documents", "Original document kept side by side, always"],
     mockTitle: "PO-8842 — extracted lines",
@@ -97,7 +97,7 @@ const SECTIONS: Section[] = [
   },
   {
     chip: "Match", chipBg: "rgba(245,115,30,0.1)", chipColor: "#C4560A", reverse: false, bg: "#ffffff",
-    title: "Customer part numbers become your SKUs", url: "app.orderflow.io/catalog",
+    title: "Customer part numbers become your SKUs", url: "app.paychase.io/catalog",
     body: 'Customers order in their own language — internal part numbers, misspellings, "the usual." The alias engine maps all of it to your catalog, and every correction you make becomes a permanent rule.',
     points: ["Alias memory per customer", "Suggested matches ranked by confidence", "Learns from every human correction"],
     mockTitle: "Alias map — Bergmann Industrial",
@@ -110,7 +110,7 @@ const SECTIONS: Section[] = [
   },
   {
     chip: "Validate", chipBg: "rgba(27,77,177,0.08)", chipColor: "#1B4DB1", reverse: true, bg: "#F7F9FC",
-    title: "Checked against live ERP data before it can post", url: "app.orderflow.io/validation",
+    title: "Checked against live ERP data before it can post", url: "app.paychase.io/validation",
     body: "Price lists, stock levels, credit limits, and open orders are read straight from your ERP at the moment of validation — so a bad order is stopped before it exists.",
     points: ["Prices verified against the customer’s price list", "Stock and credit-limit checks in real time", "Duplicate PO detection across 90 days"],
     mockTitle: "Validation — PO-8842",
@@ -123,7 +123,7 @@ const SECTIONS: Section[] = [
   },
   {
     chip: "Review", chipBg: "rgba(245,115,30,0.1)", chipColor: "#C4560A", reverse: false, bg: "#ffffff",
-    title: "Humans see only the orders that need them", url: "app.orderflow.io/exceptions",
+    title: "Humans see only the orders that need them", url: "app.paychase.io/exceptions",
     body: "Clean orders never wait for a person. The ~5% with a flag land in the Exception Inbox with the original document, the extracted data, and the exact problem highlighted — most are resolved in under a minute.",
     points: ["One queue, sorted by age and value", "Fix, approve, and post in one screen", "Every decision recorded in the audit trail"],
     mockTitle: "Exception inbox — open",
@@ -136,8 +136,8 @@ const SECTIONS: Section[] = [
   },
   {
     chip: "Confirm", chipBg: "rgba(22,160,133,0.1)", chipColor: "#0E7D68", reverse: true, bg: "#F7F9FC",
-    title: "The customer hears back before they can ask", url: "app.orderflow.io/confirmations",
-    body: "The moment an order posts, OrderFlow sends a confirmation to the sender with your ERP order number, quantities, and expected dates — closing the loop that manual entry always leaves open.",
+    title: "The customer hears back before they can ask", url: "app.paychase.io/confirmations",
+    body: "The moment an order posts, PayChase sends a confirmation to the sender with your ERP order number, quantities, and expected dates — closing the loop that manual entry always leaves open.",
     points: ["Branded confirmation emails, automatic", "Includes ERP order number and dates", "Flags substitutions and backorders clearly"],
     mockTitle: "Confirmations sent today",
     mockRows: [
@@ -160,7 +160,7 @@ export default function ProductPage() {
               From messy inbox to posted order — here&apos;s the whole trip.
             </h1>
             <p className="text-lg leading-relaxed text-slate2">
-              OrderFlow is the adapter between how customers send orders and how
+              PayChase is the adapter between how customers send orders and how
               your ERP wants them. It replaces the retyping, not your ERP.
             </p>
           </div>

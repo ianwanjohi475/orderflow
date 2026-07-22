@@ -3,7 +3,7 @@ import { LegalDoc } from "@/components/marketing/legal-doc";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "OrderFlow Privacy Policy.",
+  description: "PayChase Privacy Policy.",
 };
 
 export default function PrivacyPage() {

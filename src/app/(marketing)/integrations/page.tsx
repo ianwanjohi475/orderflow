@@ -6,7 +6,7 @@ import { CtaBanner } from "@/components/marketing/cta-banner";
 export const metadata: Metadata = {
   title: "Integrations",
   description:
-    "OrderFlow posts orders as native draft sales orders through each ERP's own API — SAP, Odoo, QuickBooks, Sage, Dynamics 365, and more.",
+    "PayChase posts orders as native draft sales orders through each ERP's own API — SAP, Odoo, QuickBooks, Sage, Dynamics 365, and more.",
 };
 
 type Status = "live" | "beta" | "soon";
@@ -47,7 +47,7 @@ export default function IntegrationsPage() {
             Works with the ERP you already run.
           </h1>
           <p className="text-lg leading-relaxed text-slate2">
-            OrderFlow never asks you to migrate. Orders post as native draft
+            PayChase never asks you to migrate. Orders post as native draft
             sales orders through each system&apos;s own API.
           </p>
         </div>

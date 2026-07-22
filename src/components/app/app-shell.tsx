@@ -69,7 +69,7 @@ function SidebarContent({
           <span className="absolute left-[11px] top-3 h-3 w-3 rounded-full bg-orange" />
         </span>
         <span className="font-display text-[17px] font-bold text-white">
-          OrderFlow
+          PayChase
         </span>
       </Link>
       <nav className="flex flex-1 flex-col gap-0.5 px-3">

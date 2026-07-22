@@ -78,7 +78,7 @@ const COMPARE_ROWS = [
 const BILLING_FAQS = [
   {
     title: "What counts as one processed order?",
-    body: "One incoming purchase order document that OrderFlow extracts and posts (or routes to review). Re-processing after your own edits is free; a 40-line PO counts the same as a 2-line one.",
+    body: "One incoming purchase order document that PayChase extracts and posts (or routes to review). Re-processing after your own edits is free; a 40-line PO counts the same as a 2-line one.",
   },
   {
     title: "What happens if I go over my plan volume?",

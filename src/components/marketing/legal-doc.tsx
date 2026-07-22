@@ -6,12 +6,12 @@ export interface LegalSection {
 }
 
 export const TERMS_SECTIONS: LegalSection[] = [
-  { title: "Acceptance of terms", body: "By creating an OrderFlow account or accessing the service, you agree to these Terms of Use on behalf of the company you represent. [Placeholder — replace with counsel-approved language.]" },
-  { title: "The service", body: "OrderFlow processes incoming purchase order documents and creates draft records in your connected business systems. You remain responsible for reviewing and approving orders in accordance with your own policies. [Placeholder.]" },
-  { title: "Your data", body: "You retain all rights to documents and data you submit. You grant OrderFlow a limited license to process that data solely to provide the service. [Placeholder.]" },
+  { title: "Acceptance of terms", body: "By creating an PayChase account or accessing the service, you agree to these Terms of Use on behalf of the company you represent. [Placeholder — replace with counsel-approved language.]" },
+  { title: "The service", body: "PayChase processes incoming purchase order documents and creates draft records in your connected business systems. You remain responsible for reviewing and approving orders in accordance with your own policies. [Placeholder.]" },
+  { title: "Your data", body: "You retain all rights to documents and data you submit. You grant PayChase a limited license to process that data solely to provide the service. [Placeholder.]" },
   { title: "Fees and billing", body: "Fees are charged per processed order according to your selected plan. Usage above plan volume is billed at the plan’s per-order rate. [Placeholder.]" },
   { title: "Availability and support", body: "Service level commitments, if any, are set out in your order form. Scheduled maintenance is announced in advance. [Placeholder.]" },
-  { title: "Limitation of liability", body: "To the maximum extent permitted by law, OrderFlow’s aggregate liability is limited to fees paid in the twelve months preceding the claim. [Placeholder.]" },
+  { title: "Limitation of liability", body: "To the maximum extent permitted by law, PayChase’s aggregate liability is limited to fees paid in the twelve months preceding the claim. [Placeholder.]" },
   { title: "Termination", body: "Either party may terminate at the end of a billing month. Upon termination, posted orders remain in your ERP; document archives are available for 90 days. [Placeholder.]" },
 ];
 
@@ -21,7 +21,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   { title: "Where it lives", body: "Data is stored encrypted at rest in EU data centers (Frankfurt) and encrypted in transit. [Placeholder.]" },
   { title: "Retention", body: "Original documents are retained 24 months by default; you may configure a shorter window. Account data is deleted within 30 days of a verified deletion request. [Placeholder.]" },
   { title: "Subprocessors", body: "A current list of subprocessors (hosting, email delivery, OCR) is available on request and updated with 30 days’ notice. [Placeholder.]" },
-  { title: "Your rights", body: "GDPR access, rectification, erasure, and portability requests can be sent to privacy@orderflow.io and are answered within 30 days. [Placeholder.]" },
+  { title: "Your rights", body: "GDPR access, rectification, erasure, and portability requests can be sent to privacy@paychase.io and are answered within 30 days. [Placeholder.]" },
 ];
 
 export function LegalDoc({
@@ -74,10 +74,10 @@ export function LegalDoc({
         <div className="border-t border-line-soft pt-6 text-sm text-muted">
           Questions about this document? Contact{" "}
           <a
-            href="mailto:legal@orderflow.io"
+            href="mailto:legal@paychase.io"
             className="font-bold text-brand hover:text-teal"
           >
-            legal@orderflow.io
+            legal@paychase.io
           </a>
           .
         </div>
