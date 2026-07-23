@@ -1,0 +1,45 @@
+# Cloud phone: redroid (Android 14) with host-GPU rendering + browser streaming.
+#
+# Prereqs (run once on the host): ../check-host.sh, then sudo ../setup-host.sh
+# Start:  docker compose up -d --build
+# Watch:  open http://localhost:8000  (ws-scrcpy web client)
+# ADB:    adb connect localhost:5555
+#
+# Ports are bound to 127.0.0.1 on purpose — an exposed adb port is
+# root-equivalent access. Reach the server via Tailscale or an SSH tunnel
+# (see ../README.md) instead of opening these to the internet.
+#
+# For ARM-only games on an x86 host, build a translated image with
+# https://github.com/ayasa520/redroid-script and change `image:` below.
+
+services:
+  redroid:
+    image: redroid/redroid:14.0.0-latest
+    container_name: redroid
+    privileged: true
+    restart: unless-stopped
+    volumes:
+      - redroid-data:/data
+      - /dev/dri:/dev/dri
+    command:
+      - androidboot.redroid_gpu_mode=host        # render on the host GPU — the whole point
+      - androidboot.redroid_width=${WIDTH:-1280}
+      - androidboot.redroid_height=${HEIGHT:-720}
+      - androidboot.redroid_dpi=${DPI:-320}
+      - androidboot.redroid_fps=${FPS:-60}
+    ports:
+      - "127.0.0.1:5555:5555"
+
+  ws-scrcpy:
+    build: ./ws-scrcpy
+    container_name: ws-scrcpy
+    restart: unless-stopped
+    depends_on:
+      - redroid
+    environment:
+      - REDROID_HOST=redroid
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  redroid-data:
