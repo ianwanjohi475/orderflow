@@ -1,0 +1,46 @@
+# Merge Gardens bot configuration.
+# Tune thresholds/sizes to YOUR screen after capturing templates.
+
+window_title: "Merge Gardens"
+log_level: INFO
+
+vision:
+  # 0.80–0.90. Lower = more detections but more false positives.
+  threshold: 0.85
+  # Extra template scales for window-resize tolerance. Keep [1.0] if you
+  # always run the game at the same window size (recommended).
+  scales: [1.0]
+
+input:
+  click_jitter_px: 4
+  move_step_delay: 0.004
+
+garden:
+  # Pixel distance between two neighboring board cells ON YOUR SCREEN.
+  # Measure it from a screenshot (e.g. distance between two adjacent eggs).
+  cell_px: 62
+  # Workspace for arranging merges, as fractions of the window
+  # [x, y, width, height]. Keep it over open grass, away from side buttons.
+  merge_region: [0.10, 0.18, 0.80, 0.62]
+  five_merge: true
+  tap_bubble_offset_y: 45   # "Tap!" bubble floats this many px above the item
+  max_taps_per_pass: 12
+  max_pickups_per_pass: 10
+
+puzzle:
+  enabled: true
+  tile_threshold: 0.82
+
+schedule:
+  quest_check_minutes: 5
+  shop_check_minutes: 60
+  puzzle_check_minutes: 20
+
+# Human-shaped play/rest rhythm. Strongly recommended to leave enabled:
+# 24/7 constant activity is the most obvious bot signature there is.
+pacing:
+  enabled: true
+  play_minutes_min: 15
+  play_minutes_max: 40
+  rest_minutes_min: 20
+  rest_minutes_max: 90
